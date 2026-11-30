@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import pydeck as pdk
+from io import BytesIO
 from machine_learning import tampilkan_machine_learning
 
 
@@ -301,28 +302,24 @@ radius = st.sidebar.number_input(
     step=10
 )
 
-b1 = st.sidebar.number_input(
-    "Batas kategori Rendah–Sedang",
-    min_value=0.0,
-    value=2.0,
-    step=0.1,
-    format="%.1f"
-)
+st.sidebar.divider()
 
-b2 = st.sidebar.number_input(
-    "Batas kategori Sedang–Kuat",
-    min_value=0.1,
-    value=3.0,
-    step=0.1,
-    format="%.1f"
-)
+st.sidebar.markdown("### Kategori Magnitudo")
+
+st.sidebar.markdown("""
+🟢 **Mikro**  
+M < 3,0
+
+🟡 **Kecil**  
+3,0 ≤ M < 4,0
+
+🔴 **Lampu**  
+4,0 ≤ M < 5,0
+""")
 
 st.sidebar.divider()
 st.sidebar.caption("Jarak dihitung dari koordinat referensi Kota Bandung.")
 
-if b1 >= b2:
-    st.sidebar.error("Batas kategori tidak valid. Nilai batas pertama harus lebih kecil dari batas kedua.")
-    st.stop()
 
 # =========================================================
 # FUNGSI UTAMA
@@ -343,20 +340,26 @@ def haversine(lat, lon):
     return 2 * 6371 * np.arcsin(np.sqrt(a))
 
 
+# KLASIFIKASI TINGKAT MAGNITUDO
 def klasifikasi(m):
-    if m < b1:
-        return "Rendah"
-    elif m < b2:
-        return "Sedang"
-    return "Kuat"
-# FUNGSI KATEGORI PETA
-def kategori_peta(m):
     if m < 3:
         return "Mikro"
     elif m < 4:
         return "Kecil"
-    else:
+    elif m < 5:
         return "Lampu"
+    else:
+        return "Di luar kategori"
+# WARNA KATEGORI GEMPA
+def warna_peta(m):
+    if m < 3:
+        return [34, 139, 34, 200]
+    elif m < 4:
+        return [255, 204, 0, 200]
+    elif m < 5:
+        return [220, 53, 69, 200]
+    else:
+        return [120, 120, 120, 200]
 
 # FUNGSI WARNA PETA
 def warna_peta(m):
@@ -489,7 +492,10 @@ else:
 
         # Distribusi
         section_title("04", "Distribusi Tingkat Gempa", "Jumlah kejadian pada masing-masing kategori magnitudo.")
-        distribusi = df["kelas"].value_counts().reindex(["Rendah", "Sedang", "Kuat"], fill_value=0)
+        distribusi = df["kelas"].value_counts().reindex(
+    ["Mikro", "Kecil", "Lampu", "Di luar kategori"],
+    fill_value=0
+)
         st.bar_chart(
     distribusi,
     color="#b08b57",
@@ -516,91 +522,52 @@ else:
             "Peta lokasi gempa berdasarkan kategori magnitudo."
         )
 
-        # Menyiapkan data lokasi gempa
-        peta = df[["lon", "lat", "mag", "depth"]].copy()
+# Menyiapkan data lokasi gempa
+peta = df[["lon", "lat", "mag", "depth"]].copy()
 
-        # Menentukan kategori gempa
-        def kategori_peta(m):
-            if m < 3:
-                return "Mikro"
-            elif m < 4:
-                return "Kecil"
-            elif m < 5:
-                return "Ringan"
-            else:
-                return "Di luar kategori"
+# Menggunakan klasifikasi utama yang sama
+peta["kategori"] = peta["mag"].apply(klasifikasi)
 
-        peta["kategori"] = peta["mag"].apply(kategori_peta)
+# Menggunakan warna sesuai kategori
+peta["warna"] = peta["mag"].apply(warna_peta)
 
-        # Menentukan warna titik
-        warna_gempa = {
-            "Mikro": [34, 139, 34, 200],
-            "Kecil": [255, 204, 0, 200],
-            "Ringan": [220, 53, 69, 200],
-            "Di luar kategori": [120, 120, 120, 200]
-        }
+# Membuat lapisan titik pada peta
+layer = pdk.Layer(
+    "ScatterplotLayer",
+    data=peta,
+    get_position="[lon, lat]",
+    get_fill_color="warna",
+    get_radius=1800,
+    pickable=True,
+    auto_highlight=True
+)
 
-        peta["warna"] = peta["kategori"].map(warna_gempa)
+# Mengatur posisi awal peta
+view = pdk.ViewState(
+    latitude=float(peta["lat"].mean()),
+    longitude=float(peta["lon"].mean()),
+    zoom=8,
+    pitch=0
+)
 
-        # Membuat lapisan titik pada peta
-        layer = pdk.Layer(
-            "ScatterplotLayer",
-            data=peta,
-            get_position="[lon, lat]",
-            get_fill_color="warna",
-            get_radius=1800,
-            pickable=True,
-            auto_highlight=True
-        )
+# Menampilkan peta
+st.pydeck_chart(
+    pdk.Deck(
+        layers=[layer],
+        initial_view_state=view
+    ),
+    use_container_width=True
+)
 
-        # Mengatur posisi awal peta
-        view = pdk.ViewState(
-            latitude=float(peta["lat"].mean()),
-            longitude=float(peta["lon"].mean()),
-            zoom=8,
-            pitch=0
-        )
-
-        # Informasi ketika titik gempa diklik
-        tooltip = {
-            "html": """
-            <b>Magnitudo:</b> {mag}<br/>
-            <b>Kategori:</b> {kategori}<br/>
-            <b>Kedalaman:</b> {depth} km
-            """,
-            "style": {
-                "backgroundColor": "#243647",
-                "color": "white"
-            }
-        }
-
-        # Menampilkan peta
-        st.pydeck_chart(
-            pdk.Deck(
-                layers=[layer],
-                initial_view_state=view,
-                tooltip=tooltip
-            ),
-            use_container_width=True
-        )
-
-        # Keterangan warna peta
-        st.markdown("""
-        <div style="display:flex; flex-wrap:wrap; gap:16px;
-        margin-top:12px; font-size:14px;">
-            <span style="color:#228b22;">
-                ● Gempa Mikro (M < 3)
-            </span>
-            <span style="color:#c49a00;">
-                ● Gempa Kecil (3 ≤ M < 4)
-            </span>
-            <span style="color:#dc3545;">
-                ● Gempa Ringan (4 ≤ M < 5)
-            </span>
-        </div>
-        """, unsafe_allow_html=True)
-
-
+# Keterangan warna peta
+st.markdown("""
+<div style="display:flex; flex-wrap:wrap; gap:16px;
+margin-top:12px; font-size:14px;">
+    <span style="color:#228b22;">● Mikro (M &lt; 3)</span>
+    <span style="color:#c49a00;">● Kecil (3 ≤ M &lt; 4)</span>
+    <span style="color:#dc3545;">● Lampu (4 ≤ M &lt; 5)</span>
+</div>
+""", unsafe_allow_html=True)
         # Analisis fisika
         section_title("07", "Analisis Fisika", "Estimasi energi seismik dihitung dari hubungan empiris antara magnitudo dan energi.")
         left, right = st.columns([1.15, 1])
@@ -618,15 +585,70 @@ else:
         # Machine learning
         tampilkan_machine_learning(df)
 
-        # Download
-        section_title("09", "Unduh Hasil Pengolahan", "Simpan data hasil klasifikasi untuk dokumentasi atau analisis lanjutan.")
-        hasil = df.to_csv(index=False).encode("utf-8")
+
+        # =========================================================
+        # 09. UNDUH HASIL PENGOLAHAN
+        # =========================================================
+
+        section_title(
+            "09",
+            "Unduh Hasil Pengolahan",
+            "Simpan data gempa yang telah diklasifikasikan."
+        )
+
+        # Menyiapkan data Excel
+        data_excel = df.copy()
+
+        data_excel = data_excel.rename(columns={
+            "kelas": "Kategori Magnitudo"
+        })
+
+        # Menyiapkan keterangan kategori
+        keterangan = pd.DataFrame({
+            "Kategori": ["Mikro", "Kecil", "Lampu", "Di luar kategori"],
+            "Rentang Magnitudo": [
+                "M < 3",
+                "3 ≤ M < 4",
+                "4 ≤ M < 5",
+                "M ≥ 5"
+            ],
+            "Warna": ["Hijau", "Kuning", "Merah", "Abu-abu"]
+        })
+
+        # Membuat file Excel
+        output = BytesIO()
+
+        with pd.ExcelWriter(output, engine="openpyxl") as writer:
+            data_excel.to_excel(
+                writer,
+                index=False,
+                sheet_name="Hasil Klasifikasi"
+            )
+
+            keterangan.to_excel(
+                writer,
+                index=False,
+                sheet_name="Keterangan"
+            )
+
         st.download_button(
-            "Unduh hasil klasifikasi (CSV)",
+            "Unduh Hasil dalam Excel",
+            data=output.getvalue(),
+            file_name="Hasil_Klasifikasi_Gempa.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        )
+
+        # Unduhan CSV
+        data_csv = data_excel.copy()
+        hasil = data_csv.to_csv(index=False).encode("utf-8")
+
+        st.download_button(
+            "Unduh Hasil dalam CSV",
             data=hasil,
             file_name="hasil_klasifikasi_gempa.csv",
             mime="text/csv"
         )
+
 
     except Exception as e:
         st.error(f"Terjadi kesalahan saat memproses dataset: {e}")
