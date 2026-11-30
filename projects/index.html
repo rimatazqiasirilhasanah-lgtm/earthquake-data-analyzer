@@ -1,155 +1,378 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Projects Explorer</title>
+<meta name="theme-color" content="#f5f2e9">
+
+<title>Penjelajah Proyek | Earthquake Data Analyzer</title>
 
 <style>
+:root {
+  --navy: #243b4b;
+  --blue: #426477;
+  --cream: #f5f2e9;
+  --white: #fffdf8;
+  --gold: #b39769;
+  --text: #293944;
+  --muted: #71808a;
+  --line: #ddd7ca;
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  padding: 30px 15px;
-  font-family: Arial, sans-serif;
-  background: #dce5f0;
-  color: #17243a;
-}
-
-.desktop {
-  max-width: 1100px;
-  margin: auto;
-  background: #f8fafc;
-  border: 2px solid #64748b;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 15px 40px #17243a30;
-}
-
-.window-bar {
-  background: #101e36;
-  color: white;
-  padding: 15px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.window-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-.window-buttons span {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #64c9f5;
-}
-
-.content {
-  padding: 35px;
-}
-
-.path {
-  color: #64748b;
-  font-family: monospace;
-  margin-bottom: 25px;
-}
-
-h1 {
-  font-size: 32px;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  color: #64748b;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.7;
-  margin-bottom: 30px;
 }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.project-card {
-  background: white;
-  border: 1px solid #d7e0eb;
-  border-radius: 12px;
-  padding: 22px;
-  transition: 0.2s;
+/* HEADER */
+
+.site-header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
 }
 
-.project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 22px #17243a15;
+.header-inner {
+  max-width: 1180px;
+  margin: auto;
+  padding: 25px 35px 18px;
 }
 
-.file-icon {
-  font-size: 35px;
-  margin-bottom: 15px;
+.brand {
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
 }
 
-.category {
-  color: #2563eb;
+.brand-note {
+  color: var(--muted);
+  font-family: Georgia, serif;
   font-size: 12px;
-  font-weight: bold;
+  letter-spacing: 3px;
+  margin-top: 2px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 27px;
+  flex-wrap: wrap;
+}
+
+.navigation a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  transition: color 0.2s;
+}
+
+.navigation a:hover {
+  color: var(--gold);
+}
+
+.navigation .active {
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 5px;
+}
+
+/* MAIN */
+
+.container {
+  max-width: 1110px;
+  margin: auto;
+  padding: 65px 35px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 48px;
+}
+
+.breadcrumb a {
+  color: var(--blue);
+}
+
+/* INTRODUCTION */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr;
+  gap: 45px;
+  align-items: end;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
-.project-card h2 {
-  font-size: 20px;
-  margin: 10px 0;
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5vw, 55px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+  color: var(--navy);
+  margin: 15px 0 20px;
+}
+
+.intro-description {
+  max-width: 650px;
+  color: #63727b;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.intro-info {
+  border-left: 2px solid var(--gold);
+  padding: 8px 0 8px 22px;
+}
+
+.intro-info strong {
+  display: block;
+  color: var(--navy);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.intro-info span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PROJECT SECTION */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 48px 0 22px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* PROJECT CARD */
+
+.project-card {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  padding: 35px;
+  gap: 25px;
+  transition: border-color 0.2s;
+}
+
+.project-card:hover {
+  border-color: var(--gold);
+}
+
+.project-number {
+  color: #b9aa91;
+  font-family: Georgia, serif;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.category {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.project-card h3 {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 12px 0;
 }
 
 .project-card p {
-  color: #64748b;
+  color: #687781;
   font-size: 14px;
-  line-height: 1.7;
-  min-height: 70px;
+  line-height: 1.9;
+  max-width: 680px;
+  margin: 0 0 22px;
+}
+
+.project-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.project-details span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.project-details strong {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  margin-top: 3px;
 }
 
 .project-button {
   display: inline-block;
-  margin-top: 12px;
-  background: #17669c;
+  background: var(--navy);
   color: white;
-  padding: 11px 16px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-size: 14px;
+  padding: 13px 23px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s;
 }
 
 .project-button:hover {
-  background: #101e36;
+  background: var(--blue);
 }
 
-.back {
-  display: inline-block;
-  margin-bottom: 25px;
-  color: #17669c;
-  text-decoration: none;
-}
+/* FOOTER */
 
 footer {
-  background: #101e36;
-  color: white;
-  text-align: center;
-  padding: 18px;
-  font-size: 13px;
+  background: var(--navy);
+  color: #e8e8e1;
+  padding: 27px 35px;
 }
 
-@media(max-width: 600px) {
-  .content {
-    padding: 22px;
+.footer-inner {
+  max-width: 1110px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+footer strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+footer span {
+  color: #c1cbd0;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+  .header-inner {
+    padding: 23px 22px 17px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .navigation {
+    gap: 18px;
+    margin-top: 23px;
+  }
+
+  .navigation a {
+    font-size: 13px;
+  }
+
+  .container {
+    padding: 42px 22px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 32px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-bottom: 35px;
   }
 
   h1 {
-    font-size: 26px;
+    font-size: 39px;
+  }
+
+  .intro-info {
+    margin-top: 5px;
+  }
+
+  .section-heading {
+    margin-top: 35px;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 15px;
+  }
+
+  .project-number {
+    font-size: 35px;
+  }
+
+  .project-card h3 {
+    font-size: 24px;
+  }
+
+  .project-details {
+    gap: 15px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>
@@ -157,67 +380,134 @@ footer {
 
 <body>
 
-<div class="desktop">
+<header class="site-header">
+  <div class="header-inner">
 
-  <div class="window-bar">
-    <strong>MY PROJECTS.EXE</strong>
-    <div class="window-buttons">
-      <span></span>
-      <span></span>
-      <span></span>
+    <div class="brand">
+      Earthquake Data Analyzer
     </div>
+
+    <div class="brand-note">
+      PHYSICS PROJECT · UPI
+    </div>
+
+    <nav class="navigation">
+      <a href="../">Beranda</a>
+      <a href="../">Tentang</a>
+      <a href="../">Metode</a>
+      <a href="../">Data</a>
+      <a href="../">Tim</a>
+      <a href="https://earthquake-data-analyzer.streamlit.app/"
+         target="_blank"
+         rel="noopener noreferrer">Aplikasi</a>
+      <a href="./" class="active">Proyek</a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="breadcrumb">
+    <a href="../">Beranda</a> / Penjelajah Proyek
   </div>
 
-  <main class="content">
+  <section class="intro">
 
-    <div class="path">
-      C:\PROJECTS\EARTHQUAKE_ANALYZER
+    <div>
+      <div class="eyebrow">
+        Dokumentasi Proyek
+      </div>
+
+      <h1>Penjelajah<br>Proyek Saya</h1>
+
+      <p class="intro-description">
+        Halaman ini memuat proyek pengolahan data,
+        analisis, dan penerapan konsep fisika
+        yang dikembangkan sebagai bagian dari
+        kegiatan proyek akademik.
+      </p>
     </div>
 
-    <a class="back" href="../">
-      ← Back to Homepage
-    </a>
+    <div class="intro-info">
+      <strong>PHYSICS PROJECT 2026</strong>
+      <span>Universitas Pendidikan Indonesia</span>
+      <br>
+      <span>Bidang: Fisika dan Analisis Data</span>
+    </div>
 
-    <h1>My Projects Explorer</h1>
+  </section>
 
-    <p class="subtitle">
-      Explore our interactive projects, data analysis,
-      and physics-based applications.
-    </p>
+  <section>
 
-    <div class="project-grid">
+    <div class="section-heading">
+      <h2>Daftar Proyek</h2>
+      <span>01 PROYEK</span>
+    </div>
 
-      <div class="project-card">
-        <div class="file-icon">🌏</div>
-        <div class="category">Physics / Data Analysis</div>
+    <article class="project-card">
 
-        <h2>Earthquake Data Analyzer</h2>
+      <div class="project-number">
+        01
+      </div>
+
+      <div>
+
+        <div class="category">
+          Fisika / Analisis Data
+        </div>
+
+        <h3>Penganalisis Data Gempa Bumi</h3>
 
         <p>
-          An interactive application for processing,
-          analyzing, and visualizing earthquake data
-          in the Bandung area during 2024–2026.
+          Aplikasi interaktif untuk mengolah,
+          menganalisis, dan memvisualisasikan data
+          gempa bumi di wilayah Bandung selama
+          periode 2024–2026. Pengolahan data
+          dilakukan menggunakan parameter seismik
+          dan metode klasifikasi.
         </p>
+
+        <div class="project-details">
+
+          <div>
+            <span>Wilayah Kajian</span>
+            <strong>Bandung</strong>
+          </div>
+
+          <div>
+            <span>Periode Data</span>
+            <strong>2024–2026</strong>
+          </div>
+
+          <div>
+            <span>Pengolahan</span>
+            <strong>Python</strong>
+          </div>
+
+        </div>
 
         <a class="project-button"
            href="https://earthquake-data-analyzer.streamlit.app/"
            target="_blank"
            rel="noopener noreferrer">
-          Open Analysis →
+          Buka Aplikasi Analisis →
         </a>
+
       </div>
 
-    </div>
+    </article>
 
-  </main>
+  </section>
 
-  <footer>
-    Earthquake Data Analyzer | Physics Project 2026
-    <br>
-    Universitas Pendidikan Indonesia
-  </footer>
+</main>
 
-</div>
+<footer>
+  <div class="footer-inner">
+    <strong>Earthquake Data Analyzer</strong>
+    <span>Physics Project 2026 · Universitas Pendidikan Indonesia</span>
+  </div>
+</footer>
 
 </body>
 </html>
