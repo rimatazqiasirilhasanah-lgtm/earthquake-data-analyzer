@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+import pydeck as pdk
 from machine_learning import tampilkan_machine_learning
 
 
@@ -348,6 +349,23 @@ def klasifikasi(m):
     elif m < b2:
         return "Sedang"
     return "Kuat"
+# FUNGSI KATEGORI PETA
+def kategori_peta(m):
+    if m < 3:
+        return "Mikro"
+    elif m < 4:
+        return "Kecil"
+    else:
+        return "Lampu"
+
+# FUNGSI WARNA PETA
+def warna_peta(m):
+    if m < 3:
+        return [34, 139, 34]   # Hijau
+    elif m < 4:
+        return [255, 204, 0]   # Kuning
+    else:
+        return [220, 53, 69]   # Merah
 
 # =========================================================
 # UPLOAD
@@ -488,9 +506,100 @@ else:
     use_container_width=True
 )
         # Peta
-        section_title("06", "Sebaran Gempa", "Lokasi episentrum gempa pada radius kajian dari titik referensi Bandung.")
-        peta = df.rename(columns={"lat":"latitude", "lon":"longitude"})[["latitude", "longitude"]]
-        st.map(peta, latitude="latitude", longitude="longitude")
+        
+        # =========================================================
+        # 06. PETA PERSEBARAN GEMPA BERDASARKAN MAGNITUDO
+        # =========================================================
+        section_title(
+            "06",
+            "Sebaran Gempa",
+            "Peta lokasi gempa berdasarkan kategori magnitudo."
+        )
+
+        # Menyiapkan data lokasi gempa
+        peta = df[["lon", "lat", "mag", "depth"]].copy()
+
+        # Menentukan kategori gempa
+        def kategori_peta(m):
+            if m < 3:
+                return "Mikro"
+            elif m < 4:
+                return "Kecil"
+            elif m < 5:
+                return "Ringan"
+            else:
+                return "Di luar kategori"
+
+        peta["kategori"] = peta["mag"].apply(kategori_peta)
+
+        # Menentukan warna titik
+        warna_gempa = {
+            "Mikro": [34, 139, 34, 200],
+            "Kecil": [255, 204, 0, 200],
+            "Ringan": [220, 53, 69, 200],
+            "Di luar kategori": [120, 120, 120, 200]
+        }
+
+        peta["warna"] = peta["kategori"].map(warna_gempa)
+
+        # Membuat lapisan titik pada peta
+        layer = pdk.Layer(
+            "ScatterplotLayer",
+            data=peta,
+            get_position="[lon, lat]",
+            get_fill_color="warna",
+            get_radius=1800,
+            pickable=True,
+            auto_highlight=True
+        )
+
+        # Mengatur posisi awal peta
+        view = pdk.ViewState(
+            latitude=float(peta["lat"].mean()),
+            longitude=float(peta["lon"].mean()),
+            zoom=8,
+            pitch=0
+        )
+
+        # Informasi ketika titik gempa diklik
+        tooltip = {
+            "html": """
+            <b>Magnitudo:</b> {mag}<br/>
+            <b>Kategori:</b> {kategori}<br/>
+            <b>Kedalaman:</b> {depth} km
+            """,
+            "style": {
+                "backgroundColor": "#243647",
+                "color": "white"
+            }
+        }
+
+        # Menampilkan peta
+        st.pydeck_chart(
+            pdk.Deck(
+                layers=[layer],
+                initial_view_state=view,
+                tooltip=tooltip
+            ),
+            use_container_width=True
+        )
+
+        # Keterangan warna peta
+        st.markdown("""
+        <div style="display:flex; flex-wrap:wrap; gap:16px;
+        margin-top:12px; font-size:14px;">
+            <span style="color:#228b22;">
+                ● Gempa Mikro (M < 3)
+            </span>
+            <span style="color:#c49a00;">
+                ● Gempa Kecil (3 ≤ M < 4)
+            </span>
+            <span style="color:#dc3545;">
+                ● Gempa Ringan (4 ≤ M < 5)
+            </span>
+        </div>
+        """, unsafe_allow_html=True)
+
 
         # Analisis fisika
         section_title("07", "Analisis Fisika", "Estimasi energi seismik dihitung dari hubungan empiris antara magnitudo dan energi.")
