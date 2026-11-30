@@ -472,12 +472,21 @@ else:
         # Distribusi
         section_title("04", "Distribusi Tingkat Gempa", "Jumlah kejadian pada masing-masing kategori magnitudo.")
         distribusi = df["kelas"].value_counts().reindex(["Rendah", "Sedang", "Kuat"], fill_value=0)
-        st.bar_chart(distribusi, use_container_width=True)
+        st.bar_chart(
+    distribusi,
+    color="#b08b57",
+    use_container_width=True
+)
 
         # Magnitudo
         section_title("05", "Perubahan Magnitudo terhadap Waktu", "Grafik menunjukkan magnitudo gempa berdasarkan waktu pencatatan.")
-        st.line_chart(df.set_index("wib")[["mag"]].rename(columns={"mag":"Magnitudo"}), use_container_width=True)
-
+        st.line_chart(
+    df.set_index("wib")[["mag"]].rename(
+        columns={"mag": "Magnitudo"}
+    ),
+    color="#29445a",
+    use_container_width=True
+)
         # Peta
         section_title("06", "Sebaran Gempa", "Lokasi episentrum gempa pada radius kajian dari titik referensi Bandung.")
         peta = df.rename(columns={"lat":"latitude", "lon":"longitude"})[["latitude", "longitude"]]
