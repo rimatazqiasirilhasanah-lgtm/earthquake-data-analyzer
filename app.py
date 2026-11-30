@@ -351,24 +351,16 @@ def klasifikasi(m):
     else:
         return "Di luar kategori"
 # WARNA KATEGORI GEMPA
+# Format warna: [merah, hijau, biru, transparansi]
 def warna_peta(m):
     if m < 3:
-        return [34, 139, 34, 200]
+        return [34, 139, 34, 200]       # Hijau: Mikro
     elif m < 4:
-        return [255, 204, 0, 200]
+        return [255, 204, 0, 200]       # Kuning: Kecil
     elif m < 5:
-        return [220, 53, 69, 200]
+        return [220, 53, 69, 200]       # Merah: Lampu
     else:
-        return [120, 120, 120, 200]
-
-# FUNGSI WARNA PETA
-def warna_peta(m):
-    if m < 3:
-        return [34, 139, 34]   # Hijau
-    elif m < 4:
-        return [255, 204, 0]   # Kuning
-    else:
-        return [220, 53, 69]   # Merah
+        return [120, 120, 120, 200]     # Abu-abu: Di luar kategori
 
 # =========================================================
 # UPLOAD
@@ -511,8 +503,6 @@ else:
     color="#29445a",
     use_container_width=True
 )
-        # Peta
-        
         # =========================================================
         # 06. PETA PERSEBARAN GEMPA BERDASARKAN MAGNITUDO
         # =========================================================
@@ -522,52 +512,68 @@ else:
             "Peta lokasi gempa berdasarkan kategori magnitudo."
         )
 
-# Menyiapkan data lokasi gempa
-peta = df[["lon", "lat", "mag", "depth"]].copy()
+        # Menyiapkan data lokasi gempa
+        peta = df[["lon", "lat", "mag", "depth"]].copy()
 
-# Menggunakan klasifikasi utama yang sama
-peta["kategori"] = peta["mag"].apply(klasifikasi)
+        # Menggunakan klasifikasi utama yang sama
+        peta["kategori"] = peta["mag"].apply(klasifikasi)
 
-# Menggunakan warna sesuai kategori
-peta["warna"] = peta["mag"].apply(warna_peta)
+        # Menggunakan warna sesuai kategori
+        peta["warna"] = peta["mag"].apply(warna_peta)
 
-# Membuat lapisan titik pada peta
-layer = pdk.Layer(
-    "ScatterplotLayer",
-    data=peta,
-    get_position="[lon, lat]",
-    get_fill_color="warna",
-    get_radius=1800,
-    pickable=True,
-    auto_highlight=True
-)
+        # Membuat lapisan titik pada peta
+        layer = pdk.Layer(
+            "ScatterplotLayer",
+            data=peta,
+            get_position="[lon, lat]",
+            get_fill_color="warna",
+            get_radius=1800,
+            pickable=True,
+            auto_highlight=True
+        )
 
-# Mengatur posisi awal peta
-view = pdk.ViewState(
-    latitude=float(peta["lat"].mean()),
-    longitude=float(peta["lon"].mean()),
-    zoom=8,
-    pitch=0
-)
+        # Mengatur posisi awal peta
+        view = pdk.ViewState(
+            latitude=float(peta["lat"].mean()),
+            longitude=float(peta["lon"].mean()),
+            zoom=8,
+            pitch=0
+        )
 
-# Menampilkan peta
-st.pydeck_chart(
-    pdk.Deck(
-        layers=[layer],
-        initial_view_state=view
-    ),
-    use_container_width=True
-)
+        # Informasi ketika titik gempa diklik
+        tooltip = {
+            "html": """
+            <b>Magnitudo:</b> {mag}<br/>
+            <b>Kategori:</b> {kategori}<br/>
+            <b>Kedalaman:</b> {depth} km
+            """,
+            "style": {
+                "backgroundColor": "#243647",
+                "color": "white"
+            }
+        }
 
-# Keterangan warna peta
-st.markdown("""
-<div style="display:flex; flex-wrap:wrap; gap:16px;
-margin-top:12px; font-size:14px;">
-    <span style="color:#228b22;">● Mikro (M &lt; 3)</span>
-    <span style="color:#c49a00;">● Kecil (3 ≤ M &lt; 4)</span>
-    <span style="color:#dc3545;">● Lampu (4 ≤ M &lt; 5)</span>
-</div>
-""", unsafe_allow_html=True)
+        # Menampilkan peta
+        st.pydeck_chart(
+            pdk.Deck(
+                layers=[layer],
+                initial_view_state=view,
+                tooltip=tooltip
+            ),
+            use_container_width=True
+        )
+
+        # Keterangan warna peta
+        st.markdown("""
+        <div style="display:flex; flex-wrap:wrap; gap:16px;
+        margin-top:12px; font-size:14px;">
+            <span style="color:#228b22;">● Mikro (M &lt; 3)</span>
+            <span style="color:#c49a00;">● Kecil (3 ≤ M &lt; 4)</span>
+            <span style="color:#dc3545;">● Lampu (4 ≤ M &lt; 5)</span>
+            <span style="color:#787878;">● Di luar kategori (M ≥ 5)</span>
+        </div>
+        """, unsafe_allow_html=True)
+
         # Analisis fisika
         section_title("07", "Analisis Fisika", "Estimasi energi seismik dihitung dari hubungan empiris antara magnitudo dan energi.")
         left, right = st.columns([1.15, 1])
@@ -596,8 +602,20 @@ margin-top:12px; font-size:14px;">
             "Simpan data gempa yang telah diklasifikasikan."
         )
 
-        # Menyiapkan data Excel
+        # Menyiapkan data untuk Excel dan CSV
         data_excel = df.copy()
+
+        # Excel tidak mendukung datetime yang masih memiliki informasi zona waktu.
+        # Karena itu, waktu diubah menjadi teks dengan keterangan zona waktunya.
+        if "waktu" in data_excel.columns:
+            data_excel["waktu"] = data_excel["waktu"].dt.strftime(
+                "%Y-%m-%d %H:%M:%S UTC"
+            )
+
+        if "wib" in data_excel.columns:
+            data_excel["wib"] = data_excel["wib"].dt.strftime(
+                "%Y-%m-%d %H:%M:%S WIB"
+            )
 
         data_excel = data_excel.rename(columns={
             "kelas": "Kategori Magnitudo"
