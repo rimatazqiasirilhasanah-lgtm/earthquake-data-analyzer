@@ -20,7 +20,7 @@ st.set_page_config(
 # =========================================================
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root{
     --bg:#f5f3ee;
@@ -64,8 +64,10 @@ html, body, [class*="css"]{
 }
 
 h1,h2,h3{
+    font-family:"DM Serif Display", Georgia, serif;
+    font-weight:400;
     color:var(--text);
-    letter-spacing:-0.02em;
+    letter-spacing:0;
 }
 
 .hero-wrap{
@@ -88,16 +90,21 @@ h1,h2,h3{
 }
 
 .hero-title{
-    font-size:2.35rem;
+    font-family:"DM Serif Display", Georgia, serif;
+    font-size:2.45rem;
     line-height:1.1;
-    font-weight:700;
+    font-weight:400;
+    letter-spacing:0;
     margin:0;
     color:#ffffff;
 }
 
 .hero-subtitle{
+    font-family:"DM Serif Display", Georgia, serif;
     font-size:1.2rem;
-    line-height:1.45;
+    line-height:1.5;
+    font-weight:400;
+    letter-spacing:0;
     max-width:850px;
     margin-top:0.55rem;
     color:#ebf2f6;
@@ -124,16 +131,21 @@ h1,h2,h3{
 }
 
 .section-title{
-    font-size:1.42rem;
-    font-weight:700;
+    font-family:"DM Serif Display", Georgia, serif;
+    font-size:1.55rem;
+    font-weight:400;
     line-height:1.25;
+    letter-spacing:0;
     color:var(--text);
     margin:0;
 }
 
 .section-desc{
+    font-family:"DM Serif Display", Georgia, serif;
     color:var(--muted);
-    font-size:0.95rem;
+    font-size:1.02rem;
+    font-weight:400;
+    letter-spacing:0;
     line-height:1.55;
     margin-top:0.25rem;
 }
