@@ -112,6 +112,70 @@
       color:var(--muted); margin-top:0.35rem; max-width:760px;
     }
 
+    .hero-author{
+      margin-top:0.75rem;
+      color:var(--text);
+      font-weight:700;
+      font-size:1rem;
+    }
+    .note{
+      margin-top:1.2rem;
+      padding:16px 18px;
+      border:1px solid var(--line);
+      border-left:4px solid var(--accent);
+      border-radius:10px;
+      background:#FFF1F3;
+      color:var(--text);
+    }
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;
+      margin-top:1.4rem;
+    }
+    .step{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:18px;
+    }
+    .step-number{
+      color:var(--accent);
+      font-family:"IBM Plex Mono",monospace;
+      font-size:0.76rem;
+      letter-spacing:0.06em;
+      margin-bottom:0.55rem;
+    }
+    .step h3{margin:0 0 0.4rem}
+    .step p{margin:0;color:var(--muted)}
+    .menu-list{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin-top:1.2rem;
+    }
+    .menu-item{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:16px 18px;
+    }
+    .menu-item strong{display:block;margin-bottom:0.3rem}
+    .menu-item p{margin:0;color:var(--muted)}
+    .nav-exit{
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:7px 12px;
+      color:var(--primary-dark) !important;
+    }
+    @media(max-width:860px){
+      .steps{grid-template-columns:1fr 1fr}
+      .menu-list{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .steps{grid-template-columns:1fr}
+    }
+
     /* Font judul dekoratif tetap dipertahankan */
     .brand-title,
     h1,
@@ -201,13 +265,17 @@
         <div class="brand-title">Earthquake Data Analyzer</div>
         <div class="brand-sub">Physics Project · UPI</div>
       </a>
-      <nav>
+      <nav aria-label="Menu utama">
         <a href="#beranda">Beranda</a>
         <a href="#tentang">Tentang</a>
-        <a href="#metode">Metode</a>
         <a href="#data">Data</a>
+        <a href="#metode">Metode &amp; ML</a>
+        <a href="#visualisasi">Visualisasi</a>
+        <a href="#panduan">Panduan / Help</a>
+        <a href="#dokumentasi">Dokumentasi</a>
         <a href="#tim">Tim</a>
         <a href="#aplikasi" class="nav-btn">Aplikasi</a>
+        <a href="#keluar" class="nav-exit">Keluar</a>
       </nav>
     </div>
   </header>
@@ -224,6 +292,7 @@
         <div class="hero-meta">
           Periode data 2024–2026 &nbsp; • &nbsp; Sumber data BMKG &nbsp; • &nbsp; Pengolahan menggunakan Python
         </div>
+        <div class="hero-author">Dikembangkan oleh: Rima Tazqia Siril Hasanah</div>
         <div class="actions">
           <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi Analisis</a>
           <a class="btn btn-secondary" href="#tentang">Lihat Informasi Proyek</a>
@@ -288,6 +357,12 @@
           <p>Analisis magnitudo, jarak, kedalaman, distribusi, dan estimasi energi.</p>
         </div>
       </div>
+      <div class="note">
+        <strong>Machine Learning:</strong> model digunakan untuk membantu proses klasifikasi data gempa.
+        Nama algoritma, pembagian data latih dan data uji, serta metrik evaluasi harus dicantumkan
+        sesuai implementasi yang benar-benar aktif pada modul Machine Learning aplikasi.
+        Informasi algoritma tidak ditetapkan di halaman ini agar tidak keliru menyebut model.
+      </div>
     </div>
   </section>
 
@@ -301,12 +376,155 @@
         <div class="stat"><div class="label">Sumber data</div><div class="value">BMKG</div></div>
         <div class="stat"><div class="label">Bahasa pemrograman</div><div class="value">Python</div></div>
       </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">FORMAT DATA</div>
+          <h3>CSV dan Excel</h3>
+          <p>Aplikasi analisis menerima berkas CSV, XLSX, dan XLS untuk diunggah oleh pengguna.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">PEMERIKSAAN DATA</div>
+          <h3>Data kosong dan duplikat</h3>
+          <p>Baris dengan kolom penting yang kosong dan catatan gempa duplikat diperiksa sebelum analisis.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">VALIDASI</div>
+          <h3>Nilai yang tidak valid</h3>
+          <p>Nilai magnitudo, kedalaman, lintang, dan bujur diperiksa agar berada dalam rentang yang dapat dianalisis.</p>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Catatan sumber data:</strong> halaman ini mencatat BMKG sebagai sumber dataset proyek.
+        Tautan unduhan spesifik perlu dicantumkan sesuai berkas BMKG yang benar-benar digunakan oleh kelompok.
+      </div>
+    </div>
+  </section>
+
+  <section id="visualisasi">
+    <div class="container">
+      <div class="section-label">04 / Visualisasi Hasil</div>
+      <h2>Grafik dan persebaran gempa</h2>
+      <div class="section-desc">
+        Hasil pengolahan ditampilkan melalui tabel, grafik, dan peta agar karakteristik data
+        gempa di wilayah kajian lebih mudah diamati.
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">GRAFIK 01</div>
+          <h3>Distribusi kategori</h3>
+          <p>Menampilkan jumlah kejadian gempa pada setiap kategori magnitudo.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">GRAFIK 02</div>
+          <h3>Magnitudo terhadap waktu</h3>
+          <p>Menunjukkan perubahan magnitudo berdasarkan waktu pencatatan gempa.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">PETA 03</div>
+          <h3>Persebaran episentrum</h3>
+          <p>Menampilkan lokasi kejadian gempa pada peta dengan pembeda warna berdasarkan kategori yang digunakan aplikasi.</p>
+        </div>
+      </div>
+      <div class="note">
+        Visualisasi interaktif dan hasil berdasarkan dataset yang diunggah dapat dibuka melalui menu Aplikasi Analisis.
+      </div>
+    </div>
+  </section>
+
+  <section id="panduan">
+    <div class="container">
+      <div class="section-label">05 / Panduan Penggunaan · Help</div>
+      <h2>Cara menggunakan aplikasi</h2>
+      <div class="section-desc">
+        Ikuti langkah berikut untuk mengolah dataset gempa melalui aplikasi Earthquake Data Analyzer.
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">LANGKAH 01</div>
+          <h3>Siapkan dataset</h3>
+          <p>Gunakan berkas CSV atau Excel yang memuat waktu, latitude, longitude, magnitude, dan depth.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">LANGKAH 02</div>
+          <h3>Unggah data</h3>
+          <p>Buka aplikasi Streamlit, lalu pilih berkas dataset melalui bagian unggah data.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">LANGKAH 03</div>
+          <h3>Atur analisis</h3>
+          <p>Atur radius wilayah kajian dan parameter klasifikasi yang tersedia pada panel aplikasi.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">LANGKAH 04</div>
+          <h3>Baca dan unduh hasil</h3>
+          <p>Periksa ringkasan, tabel, grafik, peta, analisis fisika, dan hasil Machine Learning, lalu unduh hasil pengolahan.</p>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Kolom utama dataset:</strong> waktu, latitude, longitude, magnitude, dan depth.
+        Nama kolom dapat mengikuti variasi penamaan yang dikenali oleh aplikasi.
+      </div>
+    </div>
+  </section>
+
+  <section id="dokumentasi">
+    <div class="container">
+      <div class="section-label">06 / Dokumentasi Proyek</div>
+      <h2>Alur kerja dan bukti pengembangan</h2>
+      <div class="section-desc">
+        Dokumentasi digunakan untuk menjelaskan tahapan proyek dan menjaga keterlacakan proses pengerjaan.
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">TAHAP 01</div>
+          <h3>Pengumpulan data</h3>
+          <p>Menentukan sumber dan menyiapkan dataset gempa yang akan digunakan.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">TAHAP 02</div>
+          <h3>Data cleaning</h3>
+          <p>Memeriksa data kosong, duplikat, dan nilai yang tidak sesuai.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">TAHAP 03</div>
+          <h3>Pengolahan dan model</h3>
+          <p>Menghitung parameter, menjalankan klasifikasi, dan mengevaluasi hasil.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">TAHAP 04</div>
+          <h3>Visualisasi dan evaluasi</h3>
+          <p>Menyajikan hasil serta memeriksa kembali fungsi aplikasi.</p>
+        </div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <strong>Flowchart program</strong>
+          <p>Dokumen alur dari unggah data, pembersihan, pengolahan, klasifikasi, hingga keluaran.</p>
+        </div>
+        <div class="menu-item">
+          <strong>Riwayat GitHub</strong>
+          <p>Perubahan kode dan tampilan dicatat melalui commit secara bertahap.</p>
+        </div>
+        <div class="menu-item">
+          <strong>Contoh dataset</strong>
+          <p>Sediakan contoh berkas CSV atau Excel agar pengguna memahami format masukan.</p>
+        </div>
+        <div class="menu-item">
+          <strong>Catatan penggunaan AI</strong>
+          <p>Catat bagian yang dibantu AI dan pastikan kode dipahami serta diuji oleh anggota kelompok.</p>
+        </div>
+      </div>
+      <div class="note">
+        Beberapa dokumen pendukung seperti flowchart, contoh dataset, tautan sumber spesifik,
+        dan bukti penggunaan AI masih perlu diunggah oleh kelompok sebelum dokumentasi dinyatakan lengkap.
+      </div>
     </div>
   </section>
 
   <section id="tim">
     <div class="container">
-      <div class="section-label">04 / Tim Pengembang</div>
+      <div class="section-label">07 / Tim Pengembang</div>
       <h2>Anggota tim</h2>
       <div class="grid">
         <div class="card"><div class="card-tag">ANGGOTA 01</div><h3>Dea Almaoja</h3><p>Tim Earthquake Data Analyzer.</p></div>
@@ -316,10 +534,20 @@
       </div>
 
       <div class="cta" id="aplikasi">
-        <div class="section-label" style="color:#fff0f3">05 / Aplikasi Analisis</div>
+        <div class="section-label" style="color:#fff0f3">08 / Aplikasi Analisis</div>
         <h2 style="color:#fff; margin-top:0.25rem;">Jelajahi hasil pengolahan data</h2>
         <p>Buka aplikasi utama untuk melihat proses upload dataset, visualisasi, analisis fisika, dan machine learning.</p>
         <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="keluar">
+    <div class="container">
+      <div class="note">
+        <strong>Keluar dari website</strong>
+        <p style="margin:0.35rem 0 0;">Untuk mengakhiri kunjungan, silakan tutup tab atau jendela browser yang sedang digunakan.</p>
+        <p style="margin:0.5rem 0 0;"><a href="#beranda">Kembali ke Beranda</a></p>
       </div>
     </div>
   </section>
