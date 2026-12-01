@@ -249,6 +249,104 @@ hr{
         line-height:1.3;
     }
 }
+
+/* =========================================================
+   SIDEBAR: TAMPILAN KHUSUS
+========================================================= */
+[data-testid="stSidebar"]{
+    background:#ede8df;
+    border-right:1px solid var(--line);
+}
+
+[data-testid="stSidebar"] .block-container{
+    padding-top:1.6rem;
+    padding-left:1.15rem;
+    padding-right:1.15rem;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3{
+    font-family:"Pirata One", Georgia, serif !important;
+    color:var(--text) !important;
+    font-weight:400 !important;
+    letter-spacing:0 !important;
+    line-height:1.3 !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"]{
+    font-family:"Source Sans 3", Arial, sans-serif;
+    color:#5f6f7c;
+}
+
+[data-testid="stSidebar"] [data-testid="stNumberInput"] input{
+    background:#ffffff;
+    border:1px solid #d8d1c7;
+    border-radius:9px;
+    color:var(--text);
+}
+
+.sidebar-panel{
+    background:#f8f5ef;
+    border:1px solid #ddd6cc;
+    border-radius:14px;
+    padding:16px 15px;
+    margin-top:18px;
+    margin-bottom:18px;
+}
+
+.sidebar-panel-title{
+    font-family:"Pirata One", Georgia, serif;
+    color:#243647;
+    font-size:1.45rem;
+    line-height:1.3;
+    margin-bottom:15px;
+}
+
+.sidebar-legend-row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:13px 0;
+}
+
+.sidebar-legend-dot{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    margin-top:5px;
+    flex:0 0 16px;
+}
+
+.sidebar-legend-name{
+    color:#243647;
+    font-family:"Source Sans 3", Arial, sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    line-height:1.35;
+}
+
+.sidebar-legend-range{
+    color:#66798a;
+    font-family:"Source Sans 3", Arial, sans-serif;
+    font-size:0.94rem;
+    line-height:1.4;
+    margin-top:2px;
+}
+
+@media (max-width:700px){
+    [data-testid="stSidebar"] .block-container{
+        padding-top:1.25rem;
+        padding-left:1rem;
+        padding-right:1rem;
+    }
+    .sidebar-panel{
+        padding:14px 13px;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -314,22 +412,44 @@ radius = st.sidebar.number_input(
     step=10
 )
 
-st.sidebar.divider()
-
-st.sidebar.markdown("### Kategori Magnitudo")
-
 st.sidebar.markdown("""
-🟢 **Mikro**  
-M < 3,0
+<div class="sidebar-panel">
+    <div class="sidebar-panel-title">Kategori Magnitudo</div>
 
-🟡 **Kecil**  
-3,0 ≤ M < 4,0
+    <div class="sidebar-legend-row">
+        <span class="sidebar-legend-dot" style="background:#228b22;"></span>
+        <div>
+            <div class="sidebar-legend-name">Mikro</div>
+            <div class="sidebar-legend-range">M &lt; 3,0</div>
+        </div>
+    </div>
 
-🔴 **Lampu**  
-4,0 ≤ M < 5,0
-""")
+    <div class="sidebar-legend-row">
+        <span class="sidebar-legend-dot" style="background:#ffcc00;"></span>
+        <div>
+            <div class="sidebar-legend-name">Kecil</div>
+            <div class="sidebar-legend-range">3,0 ≤ M &lt; 4,0</div>
+        </div>
+    </div>
 
-st.sidebar.divider()
+    <div class="sidebar-legend-row">
+        <span class="sidebar-legend-dot" style="background:#dc3545;"></span>
+        <div>
+            <div class="sidebar-legend-name">Lampu</div>
+            <div class="sidebar-legend-range">4,0 ≤ M &lt; 5,0</div>
+        </div>
+    </div>
+
+    <div class="sidebar-legend-row">
+        <span class="sidebar-legend-dot" style="background:#787878;"></span>
+        <div>
+            <div class="sidebar-legend-name">Di luar kategori</div>
+            <div class="sidebar-legend-range">M ≥ 5,0</div>
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
 st.sidebar.caption("Jarak dihitung dari koordinat referensi Kota Bandung.")
 
 
