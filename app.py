@@ -369,6 +369,61 @@ hr{
     letter-spacing:0 !important;
 }
 
+/* =========================================================
+   WARNA NAVY UNTUK SELURUH TEKS BIASA STREAMLIT
+   Judul h1-h3 tetap menggunakan Pirata One.
+========================================================= */
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] li,
+[data-testid="stAppViewContainer"] blockquote,
+[data-testid="stAppViewContainer"] summary,
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"],
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] p,
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"],
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] p,
+[data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAppViewContainer"] [data-testid="stAlert"] p,
+[data-testid="stAppViewContainer"] [data-testid="stMetricLabel"],
+[data-testid="stAppViewContainer"] [data-testid="stMetricLabel"] p,
+[data-testid="stAppViewContainer"] [data-testid="stNumberInput"] label,
+[data-testid="stAppViewContainer"] [data-testid="stNumberInput"] input,
+[data-testid="stAppViewContainer"] [data-testid="stTextInput"] label,
+[data-testid="stAppViewContainer"] [data-testid="stTextInput"] input,
+[data-testid="stAppViewContainer"] [data-testid="stSelectbox"] label,
+[data-testid="stAppViewContainer"] [data-testid="stSlider"] label,
+[data-testid="stAppViewContainer"] [data-testid="stCheckbox"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color:#142B45 !important;
+    font-family:"Lato", Arial, sans-serif !important;
+}
+
+/* Angka dan tulisan di dalam kolom input */
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input,
+[data-testid="stSelectbox"] div[role="combobox"] {
+    color:#142B45 !important;
+    -webkit-text-fill-color:#142B45 !important;
+    font-family:"Lato", Arial, sans-serif !important;
+}
+
+/* Teks pada tombol prediksi/form tetap navy */
+[data-testid="stFormSubmitButton"] button {
+    color:#142B45 !important;
+    font-family:"Lato", Arial, sans-serif !important;
+}
+
+/* Teks tabel dan keterangan tetap navy */
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stExpander"] {
+    color:#142B45 !important;
+    font-family:"Lato", Arial, sans-serif !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
