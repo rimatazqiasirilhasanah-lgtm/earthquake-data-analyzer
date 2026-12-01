@@ -462,6 +462,8 @@ st.markdown("""
     <div class="hero-meta">
         Sumber data: BMKG &nbsp; • &nbsp; Wilayah kajian: Bandung
         &nbsp; • &nbsp; Pengolahan data: Python
+        <br>
+        Pengembang: Rima Tazqia Siril Hasanah
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -870,4 +872,8 @@ else:
         st.error(f"Terjadi kesalahan saat memproses dataset: {e}")
 
 st.divider()
-st.markdown('<div class="footer-note">Earthquake Data Analyzer · Physics Project · Universitas Pendidikan Indonesia</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="footer-note">Earthquake Data Analyzer · Physics Project · Universitas Pendidikan Indonesia'
+    '<br>Pengembang: Rima Tazqia Siril Hasanah</div>',
+    unsafe_allow_html=True
+)
