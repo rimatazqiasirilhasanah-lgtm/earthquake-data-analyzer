@@ -20,14 +20,14 @@ st.set_page_config(
 # =========================================================
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Lato:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root{
     --bg:#f5f3ee;
     --surface:#ffffff;
     --surface-soft:#faf8f4;
-    --text:#243647;
-    --muted:#66798a;
+    --text:#142B45;
+    --muted:#40566f;
     --line:#ded8cf;
     --primary:#29445a;
     --primary-soft:#e8eef2;
@@ -36,7 +36,8 @@ st.markdown("""
 }
 
 html, body, [class*="css"]{
-    font-family:"Source Sans 3", Arial, sans-serif;
+    font-family:"Lato", Arial, sans-serif;
+    color:var(--text);
 }
 
 [data-testid="stAppViewContainer"]{
@@ -110,7 +111,7 @@ h1, h2, h3,
 }
 
 .hero-subtitle{
-    font-family:"Source Sans 3", Arial, sans-serif;
+    font-family:"Lato", Arial, sans-serif;
     font-size:1.2rem;
     line-height:1.55;
     font-weight:400;
@@ -150,7 +151,7 @@ h1, h2, h3,
 }
 
 .section-desc{
-    font-family:"Source Sans 3", Arial, sans-serif;
+    font-family:"Lato", Arial, sans-serif;
     color:var(--muted);
     font-size:0.95rem;
     font-weight:400;
@@ -223,14 +224,14 @@ button[kind="primary"]:hover{
     border:1px solid var(--line);
     border-left:4px solid var(--accent);
     border-radius:8px;
-    color:#566978;
+    color:#344b66;
     padding:0.9rem 1rem;
     font-size:0.95rem;
     line-height:1.6;
 }
 
 .footer-note{
-    color:#738391;
+    color:#40566f;
     text-align:center;
     font-size:0.85rem;
 }
@@ -287,8 +288,8 @@ hr{
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label,
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"]{
-    font-family:"Source Sans 3", Arial, sans-serif;
-    color:#5f6f7c;
+    font-family:"Lato", Arial, sans-serif;
+    color:#344b66;
 }
 
 [data-testid="stSidebar"] [data-testid="stNumberInput"] input{
@@ -309,7 +310,7 @@ hr{
 
 .sidebar-panel-title{
     font-family:"Pirata One", Georgia, serif;
-    color:#243647;
+    color:#142B45;
     font-size:1.45rem;
     line-height:1.3;
     margin-bottom:15px;
@@ -331,16 +332,16 @@ hr{
 }
 
 .sidebar-legend-name{
-    color:#243647;
-    font-family:"Source Sans 3", Arial, sans-serif;
+    color:#142B45;
+    font-family:"Lato", Arial, sans-serif;
     font-size:1rem;
     font-weight:700;
     line-height:1.35;
 }
 
 .sidebar-legend-range{
-    color:#66798a;
-    font-family:"Source Sans 3", Arial, sans-serif;
+    color:#40566f;
+    font-family:"Lato", Arial, sans-serif;
     font-size:0.94rem;
     line-height:1.4;
     margin-top:2px;
