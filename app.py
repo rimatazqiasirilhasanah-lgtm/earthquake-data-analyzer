@@ -63,11 +63,21 @@ html, body, [class*="css"]{
     padding-bottom:3rem;
 }
 
-h1,h2,h3{
-    font-family:"Pirata One", Georgia, serif;
-    font-weight:400;
+/* FONT JUDUL: Pirata One, termasuk judul Machine Learning */
+h1, h2, h3,
+[data-testid="stHeadingWithActionElements"] h1,
+[data-testid="stHeadingWithActionElements"] h2,
+[data-testid="stHeadingWithActionElements"] h3,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3 {
+    font-family:"Pirata One", Georgia, serif !important;
+    font-weight:400 !important;
     color:var(--text);
-    letter-spacing:0;
+    letter-spacing:0 !important;
 }
 
 .hero-wrap{
@@ -345,6 +355,17 @@ hr{
     .sidebar-panel{
         padding:14px 13px;
     }
+}
+
+/* Pastikan judul dari st.title, st.header, st.subheader,
+   termasuk bagian Machine Learning, memakai font yang sama. */
+[data-testid="stHeadingWithActionElements"] *,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+    font-family:"Pirata One", Georgia, serif !important;
+    font-weight:400 !important;
+    letter-spacing:0 !important;
 }
 
 </style>
