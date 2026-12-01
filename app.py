@@ -412,43 +412,29 @@ radius = st.sidebar.number_input(
     step=10
 )
 
+st.sidebar.markdown("### Kategori Magnitudo")
+
 st.sidebar.markdown("""
-<div class="sidebar-panel">
-    <div class="sidebar-panel-title">Kategori Magnitudo</div>
+🟢 **Micro**  
+M < 3,0
+""")
 
-    <div class="sidebar-legend-row">
-        <span class="sidebar-legend-dot" style="background:#228b22;"></span>
-        <div>
-            <div class="sidebar-legend-name">Mikro</div>
-            <div class="sidebar-legend-range">M &lt; 3,0</div>
-        </div>
-    </div>
+st.sidebar.markdown("""
+🟡 **Minor**  
+3,0 ≤ M < 4,0
+""")
 
-    <div class="sidebar-legend-row">
-        <span class="sidebar-legend-dot" style="background:#ffcc00;"></span>
-        <div>
-            <div class="sidebar-legend-name">Kecil</div>
-            <div class="sidebar-legend-range">3,0 ≤ M &lt; 4,0</div>
-        </div>
-    </div>
+st.sidebar.markdown("""
+🔴 **Light**  
+4,0 ≤ M < 5,0
+""")
 
-    <div class="sidebar-legend-row">
-        <span class="sidebar-legend-dot" style="background:#dc3545;"></span>
-        <div>
-            <div class="sidebar-legend-name">Lampu</div>
-            <div class="sidebar-legend-range">4,0 ≤ M &lt; 5,0</div>
-        </div>
-    </div>
+st.sidebar.markdown("""
+⚪ **Di luar kategori**  
+M ≥ 5,0
+""")
 
-    <div class="sidebar-legend-row">
-        <span class="sidebar-legend-dot" style="background:#787878;"></span>
-        <div>
-            <div class="sidebar-legend-name">Di luar kategori</div>
-            <div class="sidebar-legend-range">M ≥ 5,0</div>
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.sidebar.divider()
 
 st.sidebar.caption("Jarak dihitung dari koordinat referensi Kota Bandung.")
 
@@ -473,24 +459,29 @@ def haversine(lat, lon):
 
 
 # KLASIFIKASI TINGKAT MAGNITUDO
+# Batas kode dibuat 3,0 dan 4,0 agar tidak ada celah di antara kategori.
+# Jika magnitudo ditampilkan satu angka desimal:
+# Micro < 3,0 | Minor 3,0–3,9 | Light 4,0–4,9
 def klasifikasi(m):
     if m < 3:
-        return "Mikro"
+        return "Micro"
     elif m < 4:
-        return "Kecil"
+        return "Minor"
     elif m < 5:
-        return "Lampu"
+        return "Light"
     else:
         return "Di luar kategori"
+
+
 # WARNA KATEGORI GEMPA
 # Format warna: [merah, hijau, biru, transparansi]
 def warna_peta(m):
     if m < 3:
-        return [34, 139, 34, 200]       # Hijau: Mikro
+        return [34, 139, 34, 200]       # Hijau: Micro
     elif m < 4:
-        return [255, 204, 0, 200]       # Kuning: Kecil
+        return [255, 204, 0, 200]       # Kuning: Minor
     elif m < 5:
-        return [220, 53, 69, 200]       # Merah: Lampu
+        return [220, 53, 69, 200]       # Merah: Light
     else:
         return [120, 120, 120, 200]     # Abu-abu: Di luar kategori
 
@@ -617,7 +608,7 @@ else:
         # Distribusi
         section_title("04", "Distribusi Tingkat Gempa", "Jumlah kejadian pada masing-masing kategori magnitudo.")
         distribusi = df["kelas"].value_counts().reindex(
-    ["Mikro", "Kecil", "Lampu", "Di luar kategori"],
+    ["Micro", "Minor", "Light", "Di luar kategori"],
     fill_value=0
 )
         st.bar_chart(
@@ -697,14 +688,12 @@ else:
 
         # Keterangan warna peta
         st.markdown("""
-        <div style="display:flex; flex-wrap:wrap; gap:16px;
-        margin-top:12px; font-size:14px;">
-            <span style="color:#228b22;">● Mikro (M &lt; 3)</span>
-            <span style="color:#c49a00;">● Kecil (3 ≤ M &lt; 4)</span>
-            <span style="color:#dc3545;">● Lampu (4 ≤ M &lt; 5)</span>
-            <span style="color:#787878;">● Di luar kategori (M ≥ 5)</span>
-        </div>
-        """, unsafe_allow_html=True)
+        🟢 **Micro** — M < 3,0  
+        🟡 **Minor** — 3,0 ≤ M < 4,0  
+        🔴 **Light** — 4,0 ≤ M < 5,0  
+        ⚪ **Di luar kategori** — M ≥ 5,0
+        """)
+
 
         # Analisis fisika
         section_title("07", "Analisis Fisika", "Estimasi energi seismik dihitung dari hubungan empiris antara magnitudo dan energi.")
@@ -755,7 +744,7 @@ else:
 
         # Menyiapkan keterangan kategori
         keterangan = pd.DataFrame({
-            "Kategori": ["Mikro", "Kecil", "Lampu", "Di luar kategori"],
+            "Kategori": ["Micro", "Minor", "Light", "Di luar kategori"],
             "Rentang Magnitudo": [
                 "M < 3",
                 "3 ≤ M < 4",
