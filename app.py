@@ -23,16 +23,16 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Lato:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root{
-    --bg:#f5f3ee;
-    --surface:#ffffff;
-    --surface-soft:#faf8f4;
+    --bg:#FCE5E5;
+    --surface:#FFFAFA;
+    --surface-soft:#FFF1F3;
     --text:#142B45;
     --muted:#40566f;
-    --line:#ded8cf;
-    --primary:#29445a;
-    --primary-soft:#e8eef2;
-    --accent:#b08b57;
-    --success:#eff5ef;
+    --line:#E9C8CF;
+    --primary:#B85F78;
+    --primary-soft:#F8D8E0;
+    --accent:#B76E83;
+    --success:#F1F7F1;
 }
 
 html, body, [class*="css"]{
@@ -50,7 +50,7 @@ html, body, [class*="css"]{
 }
 
 [data-testid="stSidebar"]{
-    background:#ede8df;
+    background:#F8D9DF;
     border-right:1px solid var(--line);
 }
 
@@ -82,7 +82,7 @@ h1, h2, h3,
 }
 
 .hero-wrap{
-    background:linear-gradient(135deg, #2b4458 0%, #365770 100%);
+    background:linear-gradient(135deg, #C87991 0%, #B85F78 100%);
     color:#fff;
     padding:1.6rem 1.5rem 1.5rem 1.5rem;
     border-radius:14px;
@@ -185,7 +185,7 @@ h1, h2, h3,
 
 [data-testid="stFileUploaderDropzone"]{
     background:var(--surface);
-    border:1px dashed #b5b0a8;
+    border:1px dashed #E4BFC8;
     border-radius:10px;
 }
 
@@ -210,9 +210,9 @@ button[kind="primary"]{
 .stDownloadButton button:hover,
 .stButton button:hover,
 button[kind="primary"]:hover{
-    background:#203646;
+    background:#984A63;
     color:#fff;
-    border-color:#203646;
+    border-color:#984A63;
 }
 
 [data-testid="stAlert"]{
@@ -265,7 +265,7 @@ hr{
    SIDEBAR: TAMPILAN KHUSUS
 ========================================================= */
 [data-testid="stSidebar"]{
-    background:#ede8df;
+    background:#F8D9DF;
     border-right:1px solid var(--line);
 }
 
@@ -293,15 +293,15 @@ hr{
 }
 
 [data-testid="stSidebar"] [data-testid="stNumberInput"] input{
-    background:#ffffff;
-    border:1px solid #d8d1c7;
+    background:#FFFAFA;
+    border:1px solid #E9C8CF;
     border-radius:9px;
     color:var(--text);
 }
 
 .sidebar-panel{
-    background:#f8f5ef;
-    border:1px solid #ddd6cc;
+    background:#FFF1F3;
+    border:1px solid #E9C8CF;
     border-radius:14px;
     padding:16px 15px;
     margin-top:18px;
