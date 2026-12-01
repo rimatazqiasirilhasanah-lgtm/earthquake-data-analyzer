@@ -236,6 +236,44 @@ button[kind="primary"]:hover{
     font-size:0.85rem;
 }
 
+
+.team-section{
+    margin-top:2rem;
+    margin-bottom:1rem;
+}
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+    gap:14px;
+    margin-top:1rem;
+}
+.team-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px;
+    min-height:112px;
+}
+.team-number{
+    color:var(--accent);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:0.75rem;
+    letter-spacing:0.06em;
+    margin-bottom:0.6rem;
+}
+.team-name{
+    color:#142B45 !important;
+    font-family:"Lato", Arial, sans-serif !important;
+    font-size:1.02rem;
+    font-weight:700;
+    line-height:1.4;
+}
+.team-description{
+    color:#40566f !important;
+    font-size:0.88rem;
+    margin-top:0.35rem;
+}
+
 hr{
     border-color:var(--line);
 }
@@ -462,8 +500,6 @@ st.markdown("""
     <div class="hero-meta">
         Sumber data: BMKG &nbsp; • &nbsp; Wilayah kajian: Bandung
         &nbsp; • &nbsp; Pengolahan data: Python
-        <br>
-        Pengembang: Rima Tazqia Siril Hasanah
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -871,9 +907,37 @@ else:
     except Exception as e:
         st.error(f"Terjadi kesalahan saat memproses dataset: {e}")
 
-st.divider()
 st.markdown(
-    '<div class="footer-note">Earthquake Data Analyzer · Physics Project · Universitas Pendidikan Indonesia'
-    '<br>Pengembang: Rima Tazqia Siril Hasanah</div>',
+    '''
+    <div class="team-section">
+        <div class="section-label">10 / Tim Pengembang</div>
+        <div class="section-title">Anggota Tim</div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-number">ANGGOTA 01</div>
+                <div class="team-name">Dea Almaoja</div>
+                <div class="team-description">Tim Earthquake Data Analyzer</div>
+            </div>
+            <div class="team-card">
+                <div class="team-number">ANGGOTA 02</div>
+                <div class="team-name">Alma Sabila Octaviana</div>
+                <div class="team-description">Tim Earthquake Data Analyzer</div>
+            </div>
+            <div class="team-card">
+                <div class="team-number">ANGGOTA 03</div>
+                <div class="team-name">Davina Rizki Safitri</div>
+                <div class="team-description">Tim Earthquake Data Analyzer</div>
+            </div>
+            <div class="team-card">
+                <div class="team-number">ANGGOTA 04</div>
+                <div class="team-name">Rima Tazqia Siril Hasanah</div>
+                <div class="team-description">Tim Earthquake Data Analyzer</div>
+            </div>
+        </div>
+    </div>
+    ''',
     unsafe_allow_html=True
 )
+
+st.divider()
+st.markdown('<div class="footer-note">Earthquake Data Analyzer · Physics Project · Universitas Pendidikan Indonesia</div>', unsafe_allow_html=True)
