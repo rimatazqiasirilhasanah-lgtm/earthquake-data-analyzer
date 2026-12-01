@@ -7,7 +7,7 @@
   <meta name="description" content="Halaman utama proyek Earthquake Data Analyzer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Diplomata+SC&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#f5f3ee;
@@ -43,9 +43,21 @@
     .brand{
       text-decoration:none; color:inherit;
     }
-    .brand-title{
-      font-size:1.65rem; font-weight:700; letter-spacing:-0.03em; line-height:1.1;
+
+    /* Pirata One untuk judul dan subjudul */
+    .brand-title,
+    h1,
+    h2,
+    h3{
+      font-family:"Pirata One", Georgia, serif;
+      font-weight:400;
+      letter-spacing:0;
     }
+    .brand-title{
+      font-size:clamp(1.15rem, 2.3vw, 1.65rem);
+      line-height:1.25;
+    }
+
     .brand-sub{
       font-family:"IBM Plex Mono", monospace;
       color:var(--muted); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;
@@ -80,9 +92,9 @@
     }
     h1{
       margin:0;
-      font-size:clamp(2.5rem, 5vw, 4rem);
-      line-height:1.05;
-      letter-spacing:-0.04em;
+      font-size:clamp(2.2rem, 4.8vw, 3.7rem);
+      line-height:1.2;
+      overflow-wrap:anywhere;
     }
     .lead{
       max-width:780px; color:#405565; font-size:1.26rem; margin-top:1rem;
@@ -105,42 +117,17 @@
       color:var(--accent); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em;
     }
     h2{
-      margin:0.25rem 0 0; font-size:2rem; line-height:1.15; letter-spacing:-0.03em;
-    }
-    .section-desc{
-      color:var(--muted); margin-top:0.35rem; max-width:760px;
-    }
-
-    /* Font judul: Diplomata SC (font ketiga pada referensi) */
-    .brand-title,
-    h1,
-    h2,
-    h3{
-      font-family:"Diplomata SC", Georgia, serif;
-      font-weight:400;
-      letter-spacing:0;
-    }
-
-    .brand-title{
-      font-size:1.35rem;
-      line-height:1.4;
-    }
-
-    h1{
-      font-size:clamp(1.9rem, 4.6vw, 3.5rem);
-      line-height:1.28;
-    }
-
-    h2{
+      margin:0.25rem 0 0;
       font-size:1.8rem;
       line-height:1.3;
     }
-
     h3{
       font-size:1.2rem;
       line-height:1.3;
     }
-
+    .section-desc{
+      color:var(--muted); margin-top:0.35rem; max-width:760px;
+    }
     .grid{
       display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; margin-top:1.4rem;
     }
@@ -148,7 +135,9 @@
       background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px;
     }
     .card h3{
-      margin:0 0 0.45rem; font-size:1.25rem; line-height:1.25;
+      margin:0 0 0.45rem;
+      font-size:1.25rem;
+      line-height:1.3;
     }
     .card p{margin:0; color:var(--muted)}
     .card-tag{
@@ -186,9 +175,9 @@
       .stats{grid-template-columns:1fr}
       .lead{font-size:1.07rem}
       .brand-title{font-size:1.08rem}
-      h1{font-size:clamp(1.7rem, 8vw, 2.3rem); line-height:1.3}
-      h2{font-size:1.45rem}
-      h3{font-size:1.12rem}
+      h1{font-size:clamp(1.65rem, 7.2vw, 2.25rem); line-height:1.3}
+      h2{font-size:1.4rem}
+      h3{font-size:1.08rem}
     }
   </style>
 </head>
@@ -223,7 +212,7 @@
           Periode data 2024–2026 &nbsp; • &nbsp; Sumber data BMKG &nbsp; • &nbsp; Pengolahan menggunakan Python
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi Analisis</a>
+          <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Aplikasi Analisis</a>
           <a class="btn btn-secondary" href="#tentang">Lihat Informasi Proyek</a>
         </div>
       </div>
@@ -316,7 +305,7 @@
         <div class="section-label" style="color:#d8e7ef">05 / Aplikasi Analisis</div>
         <h2 style="color:#fff; margin-top:0.25rem;">Jelajahi hasil pengolahan data</h2>
         <p>Buka aplikasi utama untuk melihat proses upload dataset, visualisasi, analisis fisika, dan machine learning.</p>
-        <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi</a>
+        <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Aplikasi</a>
       </div>
     </div>
   </section>
