@@ -286,6 +286,7 @@
         <a href="#beranda">Beranda</a>
         <a href="#tentang">Tentang</a>
         <a href="#data">Data</a>
+        <a href="#dataset">Dataset</a>
         <a href="#pengolahan-sumber-data">Pengolahan &amp; Sumber Data</a>
         <a href="#metode">Metode &amp; ML</a>
         <a href="#visualisasi">Visualisasi</a>
@@ -526,6 +527,37 @@
         <strong>Catatan sumber data:</strong> halaman ini mencatat BMKG sebagai sumber dataset proyek.
         Tautan unduhan spesifik perlu dicantumkan sesuai berkas BMKG yang benar-benar digunakan oleh kelompok.
       </div>
+
+      <div id="dataset" class="doc-block">
+        <div class="section-label">CONTOH DATASET</div>
+        <h2>Contoh Dataset Gempa Bumi</h2>
+        <div class="section-desc">
+          Dataset ini disediakan sebagai contoh referensi untuk membantu pengguna mengenali
+          struktur dan parameter data gempa bumi sebelum melakukan pengolahan, visualisasi,
+          dan analisis menggunakan Earthquake Data Analyzer.
+        </div>
+        <div class="card" style="margin-top:1.2rem;">
+          <div class="card-tag">DATASET REFERENSI</div>
+          <h3>Contoh Data Gempa Bumi</h3>
+          <p>
+            Silakan pilih format berkas sesuai kebutuhan. Format Excel dapat digunakan
+            untuk melihat dan mengolah data, sedangkan format PDF dapat digunakan untuk
+            membaca atau meninjau dataset.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary"
+               href="https://docs.google.com/spreadsheets/d/1Zi1U5Pgn1opzRF4MEKsgRILHF0gRyo1H/export?format=xlsx"
+               target="_blank" rel="noopener noreferrer">
+              Unduh Dataset Excel (.xlsx)
+            </a>
+            <a class="btn btn-secondary"
+               href="https://docs.google.com/spreadsheets/d/1Zi1U5Pgn1opzRF4MEKsgRILHF0gRyo1H/export?format=pdf"
+               target="_blank" rel="noopener noreferrer">
+              Unduh Dataset PDF (.pdf)
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -752,8 +784,8 @@
       <div class="section-label">07 / Dokumentasi dan Kelengkapan Proyek</div>
       <h2>Dokumentasi dan kelengkapan proyek</h2>
       <div class="section-desc">
-        Bagian ini memuat alur kerja sistem, contoh format data masukan, dokumentasi proses
-        pengembangan, informasi kelompok, metode analisis, serta sumber dan referensi proyek.
+        Bagian ini memuat alur kerja sistem, dokumentasi proses pengembangan, informasi
+        kelompok, metode analisis, serta sumber dan referensi proyek.
       </div>
 
       <div class="doc-block">
@@ -772,32 +804,7 @@
       </div>
 
       <div class="doc-block">
-        <h3>2. Contoh format dataset</h3>
-        <p>
-          Dataset yang dimasukkan ke aplikasi perlu memuat kolom waktu kejadian, latitude,
-          longitude, magnitude, dan depth. Contoh berikut menunjukkan susunan kolom yang
-          dapat digunakan sebagai acuan.
-        </p>
-        <div class="code-sample">time,latitude,longitude,magnitude,depth
-2024-01-15 10:30:00,-6.9175,107.6191,2.8,10
-2024-03-02 14:15:00,-7.0500,107.7500,3.4,15
-2025-06-18 08:20:00,-6.7500,107.5000,4.1,25
-2026-02-11 21:05:00,-6.8200,107.4200,3.1,8
-2026-08-07 06:45:00,-7.1000,107.9000,2.5,12</div>
-        <p style="margin-top:1rem;">
-          <a class="btn btn-secondary" href="contoh-format-dataset.csv" download>
-            Unduh contoh dataset (CSV)
-          </a>
-        </p>
-        <div class="note">
-          <strong>Catatan:</strong> nilai pada contoh dataset ini hanya ilustrasi format
-          pengisian, bukan catatan kejadian gempa resmi BMKG. Untuk analisis penelitian,
-          gunakan dataset sumber yang benar-benar dikumpulkan dan telah diperiksa.
-        </div>
-      </div>
-
-      <div class="doc-block">
-        <h3>3. Dokumentasi proses pengembangan</h3>
+        <h3>2. Dokumentasi proses pengembangan</h3>
         <p>
           Dokumentasi berikut memperlihatkan beberapa tahapan persiapan aplikasi dan
           pengolahan dataset yang dilakukan selama pengembangan proyek.
@@ -834,7 +841,7 @@
       </div>
 
       <div class="doc-block">
-        <h3>4. Informasi proyek dan metode</h3>
+        <h3>3. Informasi proyek dan metode</h3>
         <table class="doc-table">
           <tbody>
             <tr><th>Nama proyek</th><td>Earthquake Data Analyzer</td></tr>
@@ -858,7 +865,7 @@
       </div>
 
       <div class="doc-block" id="tim">
-        <h3>5. Anggota kelompok</h3>
+        <h3>4. Anggota kelompok</h3>
         <p>Proyek Earthquake Data Analyzer dikembangkan oleh kelompok berikut.</p>
         <div class="menu-list">
           <div class="menu-item"><strong>Dea Almaoja</strong><p>Anggota tim Earthquake Data Analyzer.</p></div>
@@ -869,7 +876,7 @@
       </div>
 
       <div class="doc-block">
-        <h3>6. Sumber data, referensi, atribusi, dan lisensi</h3>
+        <h3>5. Sumber data, referensi, atribusi, dan lisensi</h3>
         <ul class="doc-links">
           <li>
             <strong>Badan Meteorologi, Klimatologi, dan Geofisika (BMKG).</strong>
