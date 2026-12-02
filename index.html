@@ -100,6 +100,8 @@
     .btn-primary{background:var(--primary); color:#fff}
     .btn-primary:hover{background:var(--primary-dark)}
     .btn-secondary{background:#FFFAFA; color:var(--text); border:1px solid var(--line)}
+    .btn-desktop{background:#344b66; color:#fff}
+    .btn-desktop:hover{background:#243b55}
     section{padding:30px 0 48px}
     .section-label{
       font-family:"IBM Plex Mono", monospace;
@@ -275,6 +277,7 @@
         <a href="#dokumentasi">Dokumentasi</a>
         <a href="#tim">Tim</a>
         <a href="#aplikasi" class="nav-btn">Aplikasi</a>
+        <a href="#aplikasi-desktop">Download Desktop</a>
         <a href="#keluar" class="nav-exit">Keluar</a>
       </nav>
     </div>
@@ -294,8 +297,9 @@
         </div>
         <div class="hero-author">Dikembangkan oleh: Rima Tazqia Siril Hasanah</div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi Analisis</a>
+          <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Aplikasi Analisis</a>
           <a class="btn btn-secondary" href="#tentang">Lihat Informasi Proyek</a>
+          <a class="btn btn-desktop" href="https://github.com/rimatazqiasirilhasanah-lgtm/earthquake-data-analyzer/releases/download/v1.0.0/EarthquakeDataAnalyzer.exe">Download Aplikasi Desktop (.exe)</a>
         </div>
       </div>
     </div>
@@ -437,7 +441,7 @@
       <div class="section-label">05 / Panduan Penggunaan · Help</div>
       <h2>Cara menggunakan aplikasi</h2>
       <div class="section-desc">
-        Ikuti langkah berikut untuk mengolah dataset gempa melalui aplikasi Earthquake Data Analyzer.
+        Pengguna dapat memilih aplikasi berbasis web (Streamlit) atau aplikasi desktop Windows sesuai kebutuhan.
       </div>
       <div class="steps">
         <div class="step">
@@ -447,18 +451,18 @@
         </div>
         <div class="step">
           <div class="step-number">LANGKAH 02</div>
-          <h3>Unggah data</h3>
-          <p>Buka aplikasi Streamlit, lalu pilih berkas dataset melalui bagian unggah data.</p>
+          <h3>Buka aplikasi</h3>
+          <p>Pilih Buka Aplikasi Analisis untuk versi web, atau unduh dan jalankan aplikasi desktop untuk Windows 10/11.</p>
         </div>
         <div class="step">
           <div class="step-number">LANGKAH 03</div>
-          <h3>Atur analisis</h3>
-          <p>Atur radius wilayah kajian dan parameter klasifikasi yang tersedia pada panel aplikasi.</p>
+          <h3>Unggah dan atur data</h3>
+          <p>Pilih dataset CSV atau Excel, kemudian atur radius wilayah kajian dan parameter klasifikasi yang tersedia.</p>
         </div>
         <div class="step">
           <div class="step-number">LANGKAH 04</div>
           <h3>Baca dan unduh hasil</h3>
-          <p>Periksa ringkasan, tabel, grafik, peta, analisis fisika, dan hasil Machine Learning, lalu unduh hasil pengolahan.</p>
+          <p>Periksa ringkasan, tabel, grafik, peta, analisis fisika, dan hasil Machine Learning, lalu ekspor hasil pengolahan jika diperlukan.</p>
         </div>
       </div>
       <div class="note">
@@ -536,8 +540,19 @@
       <div class="cta" id="aplikasi">
         <div class="section-label" style="color:#fff0f3">08 / Aplikasi Analisis</div>
         <h2 style="color:#fff; margin-top:0.25rem;">Jelajahi hasil pengolahan data</h2>
-        <p>Buka aplikasi utama untuk melihat proses upload dataset, visualisasi, analisis fisika, dan machine learning.</p>
-        <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi</a>
+        <p>Buka aplikasi berbasis web untuk mengunggah dataset, melihat visualisasi, melakukan analisis fisika, dan menjalankan Machine Learning.</p>
+        <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Aplikasi Web</a>
+      </div>
+
+      <div class="card" id="aplikasi-desktop" style="margin-top:18px;">
+        <div class="card-tag">APLIKASI DESKTOP · WINDOWS 10/11</div>
+        <h3>Earthquake Data Analyzer – Desktop Application v1.0.0</h3>
+        <p>Aplikasi desktop untuk menjalankan GUI klasifikasi dan analisis data gempa bumi wilayah Bandung secara langsung pada komputer Windows. Unduh berkas instalasi mandiri berformat .exe melalui GitHub Releases.</p>
+        <div class="actions">
+          <a class="btn btn-desktop" href="https://github.com/rimatazqiasirilhasanah-lgtm/earthquake-data-analyzer/releases/download/v1.0.0/EarthquakeDataAnalyzer.exe">Download Aplikasi Desktop (.exe)</a>
+          <a class="btn btn-secondary" href="https://github.com/rimatazqiasirilhasanah-lgtm/earthquake-data-analyzer/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Lihat GitHub Release</a>
+        </div>
+        <p style="margin-top:12px;"><strong>Catatan:</strong> Berkas .exe ditujukan untuk Windows 10/11. Setelah diunduh, buka berkas tersebut untuk menjalankan aplikasi. Windows dapat menampilkan peringatan keamanan untuk aplikasi yang belum dikenal; pastikan berkas berasal dari rilis resmi proyek ini.</p>
       </div>
     </div>
   </section>
