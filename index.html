@@ -100,8 +100,6 @@
     .btn-primary{background:var(--primary); color:#fff}
     .btn-primary:hover{background:var(--primary-dark)}
     .btn-secondary{background:#FFFAFA; color:var(--text); border:1px solid var(--line)}
-    .btn-desktop{background:#344b66; color:#fff}
-    .btn-desktop:hover{background:#243b55}
     section{padding:30px 0 48px}
     .section-label{
       font-family:"IBM Plex Mono", monospace;
@@ -271,13 +269,13 @@
         <a href="#beranda">Beranda</a>
         <a href="#tentang">Tentang</a>
         <a href="#data">Data</a>
+        <a href="#pengolahan-sumber-data">Pengolahan &amp; Sumber Data</a>
         <a href="#metode">Metode &amp; ML</a>
         <a href="#visualisasi">Visualisasi</a>
         <a href="#panduan">Panduan / Help</a>
         <a href="#dokumentasi">Dokumentasi</a>
         <a href="#tim">Tim</a>
         <a href="#aplikasi" class="nav-btn">Aplikasi</a>
-        <a href="#aplikasi-desktop">Download Desktop</a>
         <a href="#keluar" class="nav-exit">Keluar</a>
       </nav>
     </div>
@@ -297,9 +295,8 @@
         </div>
         <div class="hero-author">Dikembangkan oleh: Rima Tazqia Siril Hasanah</div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Aplikasi Analisis</a>
+          <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi Analisis</a>
           <a class="btn btn-secondary" href="#tentang">Lihat Informasi Proyek</a>
-          <a class="btn btn-desktop" href="https://github.com/rimatazqiasirilhasanah-lgtm/earthquake-data-analyzer/releases/download/v1.0.0/EarthquakeDataAnalyzer.exe">Download Aplikasi Desktop (.exe)</a>
         </div>
       </div>
     </div>
@@ -405,9 +402,160 @@
     </div>
   </section>
 
+
+  <section id="pengolahan-sumber-data">
+    <div class="container">
+      <div class="section-label">04 / Pengolahan dan Sumber Data</div>
+      <h2>Pengolahan dan sumber data</h2>
+      <div class="section-desc">
+        Bagian ini menjelaskan sumber data kejadian gempa, karakteristik berkas masukan,
+        tahapan pemeriksaan data, serta persiapan data sebelum digunakan dalam analisis
+        dan klasifikasi menggunakan Machine Learning.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">SUMBER DATA UTAMA</div>
+          <h3>Katalog Gempa BMKG</h3>
+          <p>
+            Data kejadian gempa untuk proyek diperoleh melalui katalog gempa BMKG.
+            Pengguna dapat menelusuri catatan kejadian dan menyiapkan data yang relevan
+            dengan wilayah serta periode kajian.
+          </p>
+          <p style="margin-top:0.8rem;">
+            <a href="https://repogempa.bmkg.go.id/eventcatalog#" target="_blank" rel="noopener">
+              Buka Katalog Gempa BMKG
+            </a>
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">FORMAT DATA</div>
+          <h3>CSV dan Excel</h3>
+          <p>
+            Aplikasi menerima berkas CSV, XLSX, dan XLS. Kolom utama yang digunakan
+            mencakup waktu kejadian, latitude, longitude, magnitude, dan depth.
+            Nama kolom dapat disesuaikan dengan variasi penamaan yang dikenali aplikasi.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">WILAYAH KAJIAN</div>
+          <h3>Bandung dan sekitarnya</h3>
+          <p>
+            Analisis menggunakan Bandung sebagai titik acuan dengan koordinat
+            -6,9175 dan 107,6191 serta radius awal 150 km. Pengaturan wilayah dapat
+            disesuaikan melalui aplikasi.
+          </p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2rem;">Tahapan data cleaning</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">TAHAP 01</div>
+          <h3>Pemeriksaan struktur</h3>
+          <p>Memeriksa berkas, nama kolom, dan ketersediaan kolom utama seperti waktu, koordinat, magnitudo, dan kedalaman.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">TAHAP 02</div>
+          <h3>Penyeragaman format</h3>
+          <p>Menyeragamkan alias nama kolom serta mengonversi nilai numerik dan waktu ke format yang dapat diproses.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">TAHAP 03</div>
+          <h3>Data kosong dan duplikat</h3>
+          <p>Memeriksa nilai kosong pada kolom penting dan menghapus catatan duplikat agar satu kejadian tidak dihitung berulang.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">TAHAP 04</div>
+          <h3>Validasi nilai</h3>
+          <p>Memeriksa nilai magnitudo, kedalaman, latitude, dan longitude agar sesuai dengan rentang yang dapat dianalisis.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2rem;">Pengolahan data untuk Machine Learning</h2>
+      <div class="section-desc">
+        Setelah pemeriksaan dan pembersihan, data disiapkan untuk analisis wilayah dan
+        klasifikasi. Dalam implementasi aplikasi, fitur Decision Tree menggunakan
+        parameter kedalaman dan jarak episentrum terhadap titik acuan Bandung.
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <strong>1. Penyaringan wilayah</strong>
+          <p>Jarak kejadian terhadap titik acuan Bandung dihitung dan data disaring berdasarkan radius analisis yang dipilih.</p>
+        </div>
+        <div class="menu-item">
+          <strong>2. Pembentukan fitur</strong>
+          <p>Parameter kedalaman dan jarak episentrum disiapkan sebagai fitur masukan model sesuai implementasi program.</p>
+        </div>
+        <div class="menu-item">
+          <strong>3. Label klasifikasi</strong>
+          <p>Kategori target mengikuti aturan klasifikasi yang digunakan dalam program. Hasil model merupakan klasifikasi data, bukan prediksi waktu terjadinya gempa.</p>
+        </div>
+        <div class="menu-item">
+          <strong>4. Pelatihan dan pengujian</strong>
+          <p>Data dibagi menjadi data latih dan data uji dengan proporsi 80:20. Pembagian mempertimbangkan jumlah sampel pada setiap kelas.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Catatan metodologis:</strong> Hasil klasifikasi bergantung pada kualitas,
+        kelengkapan, rentang waktu, dan cakupan geografis dataset yang dimasukkan.
+        Aplikasi ini merupakan alat bantu analisis data historis, bukan sistem peringatan
+        dini atau alat untuk menentukan kapan gempa akan terjadi.
+      </div>
+
+      <h2 style="margin-top:2rem;">Landasan teori dan referensi</h2>
+      <div class="menu-list">
+        <div class="menu-item">
+          <strong>IRIS — Magnitudo dan jenis magnitudo</strong>
+          <p>Penjelasan mengenai interpretasi magnitudo dan berbagai jenis magnitudo gempa.</p>
+          <p style="margin-top:0.6rem;"><a href="https://ds.iris.edu/ds/support/faq/52/how-do-i-interpret-magnitudes-and-magnitude-types/" target="_blank" rel="noopener">Buka materi IRIS</a></p>
+        </div>
+        <div class="menu-item">
+          <strong>Gutenberg dan Richter (1942)</strong>
+          <p><em>Earthquake Magnitude, Intensity, Energy, and Acceleration.</em> Bulletin of the Seismological Society of America, 32(3), 163–191.</p>
+          <p style="margin-top:0.6rem;"><a href="https://pubs.geoscienceworld.org/ssa/bssa/article-abstract/32/3/163/115371/Earthquake-magnitude-intensity-energy-and?redirectedFrom=fulltext" target="_blank" rel="noopener">Buka artikel ilmiah 1942</a></p>
+        </div>
+        <div class="menu-item">
+          <strong>Gutenberg dan Richter (1956)</strong>
+          <p><em>Earthquake Magnitude, Intensity, Energy, and Acceleration (Second Paper).</em> Bulletin of the Seismological Society of America, 46(2), 105–145.</p>
+          <p style="margin-top:0.6rem;"><a href="https://authors.library.caltech.edu/records/fn044-8p973" target="_blank" rel="noopener">Buka artikel dan PDF 1956</a></p>
+        </div>
+        <div class="menu-item">
+          <strong>Scikit-learn — Decision Tree</strong>
+          <p>Dokumentasi teknis algoritma Decision Tree yang digunakan sebagai acuan implementasi Machine Learning.</p>
+          <p style="margin-top:0.6rem;"><a href="https://scikit-learn.org/stable/modules/tree.html" target="_blank" rel="noopener">Buka dokumentasi Scikit-learn</a></p>
+        </div>
+        <div class="menu-item">
+          <strong>OpenStax — University Physics Volume 1</strong>
+          <p>Persamaan kunci gelombang sebagai referensi pendukung konsep fisika.</p>
+          <p style="margin-top:0.6rem;"><a href="https://openstax.org/books/university-physics-volume-1/pages/16-key-equations" target="_blank" rel="noopener">Buka kumpulan persamaan gelombang</a></p>
+        </div>
+        <div class="menu-item">
+          <strong>OpenStax — Speed of Sound</strong>
+          <p>Materi kecepatan gelombang bunyi sebagai bacaan pendukung konsep perambatan gelombang.</p>
+          <p style="margin-top:0.6rem;"><a href="https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound" target="_blank" rel="noopener">Buka materi kecepatan gelombang</a></p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2rem;">Target pengguna dan batasan aplikasi</h2>
+      <div class="section-desc">
+        Earthquake Data Analyzer ditujukan bagi analis data seismik, seismolog, petugas
+        pemantauan gempa, peneliti geofisika, instansi mitigasi bencana, mahasiswa, dan
+        akademisi. Aplikasi membantu pengolahan, visualisasi, serta klasifikasi data
+        kejadian gempa, khususnya untuk wilayah Bandung Raya.
+      </div>
+      <div class="note">
+        Aplikasi ini dikembangkan sebagai alat bantu analisis data historis gempa bumi.
+        Hasil klasifikasi Decision Tree tidak dimaksudkan untuk memprediksi waktu
+        terjadinya gempa dan tidak menggantikan informasi maupun sistem pemantauan resmi BMKG.
+      </div>
+    </div>
+  </section>
+
   <section id="visualisasi">
     <div class="container">
-      <div class="section-label">04 / Visualisasi Hasil</div>
+      <div class="section-label">05 / Visualisasi Hasil</div>
       <h2>Grafik dan persebaran gempa</h2>
       <div class="section-desc">
         Hasil pengolahan ditampilkan melalui tabel, grafik, dan peta agar karakteristik data
@@ -438,10 +586,10 @@
 
   <section id="panduan">
     <div class="container">
-      <div class="section-label">05 / Panduan Penggunaan · Help</div>
+      <div class="section-label">06 / Panduan Penggunaan · Help</div>
       <h2>Cara menggunakan aplikasi</h2>
       <div class="section-desc">
-        Pengguna dapat memilih aplikasi berbasis web (Streamlit) atau aplikasi desktop Windows sesuai kebutuhan.
+        Ikuti langkah berikut untuk mengolah dataset gempa melalui aplikasi Earthquake Data Analyzer.
       </div>
       <div class="steps">
         <div class="step">
@@ -451,18 +599,18 @@
         </div>
         <div class="step">
           <div class="step-number">LANGKAH 02</div>
-          <h3>Buka aplikasi</h3>
-          <p>Pilih Buka Aplikasi Analisis untuk versi web, atau unduh dan jalankan aplikasi desktop untuk Windows 10/11.</p>
+          <h3>Unggah data</h3>
+          <p>Buka aplikasi Streamlit, lalu pilih berkas dataset melalui bagian unggah data.</p>
         </div>
         <div class="step">
           <div class="step-number">LANGKAH 03</div>
-          <h3>Unggah dan atur data</h3>
-          <p>Pilih dataset CSV atau Excel, kemudian atur radius wilayah kajian dan parameter klasifikasi yang tersedia.</p>
+          <h3>Atur analisis</h3>
+          <p>Atur radius wilayah kajian dan parameter klasifikasi yang tersedia pada panel aplikasi.</p>
         </div>
         <div class="step">
           <div class="step-number">LANGKAH 04</div>
           <h3>Baca dan unduh hasil</h3>
-          <p>Periksa ringkasan, tabel, grafik, peta, analisis fisika, dan hasil Machine Learning, lalu ekspor hasil pengolahan jika diperlukan.</p>
+          <p>Periksa ringkasan, tabel, grafik, peta, analisis fisika, dan hasil Machine Learning, lalu unduh hasil pengolahan.</p>
         </div>
       </div>
       <div class="note">
@@ -474,7 +622,7 @@
 
   <section id="dokumentasi">
     <div class="container">
-      <div class="section-label">06 / Dokumentasi Proyek</div>
+      <div class="section-label">07 / Dokumentasi Proyek</div>
       <h2>Alur kerja dan bukti pengembangan</h2>
       <div class="section-desc">
         Dokumentasi digunakan untuk menjelaskan tahapan proyek dan menjaga keterlacakan proses pengerjaan.
@@ -528,7 +676,7 @@
 
   <section id="tim">
     <div class="container">
-      <div class="section-label">07 / Tim Pengembang</div>
+      <div class="section-label">08 / Tim Pengembang</div>
       <h2>Anggota tim</h2>
       <div class="grid">
         <div class="card"><div class="card-tag">ANGGOTA 01</div><h3>Dea Almaoja</h3><p>Tim Earthquake Data Analyzer.</p></div>
@@ -538,21 +686,10 @@
       </div>
 
       <div class="cta" id="aplikasi">
-        <div class="section-label" style="color:#fff0f3">08 / Aplikasi Analisis</div>
+        <div class="section-label" style="color:#fff0f3">09 / Aplikasi Analisis</div>
         <h2 style="color:#fff; margin-top:0.25rem;">Jelajahi hasil pengolahan data</h2>
-        <p>Buka aplikasi berbasis web untuk mengunggah dataset, melihat visualisasi, melakukan analisis fisika, dan menjalankan Machine Learning.</p>
-        <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Aplikasi Web</a>
-      </div>
-
-      <div class="card" id="aplikasi-desktop" style="margin-top:18px;">
-        <div class="card-tag">APLIKASI DESKTOP · WINDOWS 10/11</div>
-        <h3>Earthquake Data Analyzer – Desktop Application v1.0.0</h3>
-        <p>Aplikasi desktop untuk menjalankan GUI klasifikasi dan analisis data gempa bumi wilayah Bandung secara langsung pada komputer Windows. Unduh berkas instalasi mandiri berformat .exe melalui GitHub Releases.</p>
-        <div class="actions">
-          <a class="btn btn-desktop" href="https://github.com/rimatazqiasirilhasanah-lgtm/earthquake-data-analyzer/releases/download/v1.0.0/EarthquakeDataAnalyzer.exe">Download Aplikasi Desktop (.exe)</a>
-          <a class="btn btn-secondary" href="https://github.com/rimatazqiasirilhasanah-lgtm/earthquake-data-analyzer/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Lihat GitHub Release</a>
-        </div>
-        <p style="margin-top:12px;"><strong>Catatan:</strong> Berkas .exe ditujukan untuk Windows 10/11. Setelah diunduh, buka berkas tersebut untuk menjalankan aplikasi. Windows dapat menampilkan peringatan keamanan untuk aplikasi yang belum dikenal; pastikan berkas berasal dari rilis resmi proyek ini.</p>
+        <p>Buka aplikasi utama untuk melihat proses upload dataset, visualisasi, analisis fisika, dan machine learning.</p>
+        <a class="btn btn-primary" href="https://earthquake-data-analyzer.streamlit.app/" target="_blank">Buka Aplikasi</a>
       </div>
     </div>
   </section>
