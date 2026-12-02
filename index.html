@@ -333,35 +333,145 @@
 
   <section id="metode">
     <div class="container">
-      <div class="section-label">02 / Metode</div>
-      <h2>Alur pengembangan</h2>
+      <div class="section-label">02 / Metode dan Landasan Teori</div>
+      <h2>Metode dan landasan teori</h2>
       <div class="section-desc">
-        Proses meliputi pengumpulan data, pembersihan data, pengolahan parameter,
-        visualisasi, klasifikasi, dan evaluasi hasil.
+        Proyek ini menerapkan pengolahan data seismik dan pembelajaran mesin terawasi
+        (supervised learning) untuk mengelompokkan kejadian gempa berdasarkan kelas magnitudo.
+        Model yang digunakan adalah Decision Tree Classifier dari pustaka Scikit-learn.
       </div>
 
+      <h3>1. Landasan teori</h3>
       <div class="grid">
         <div class="card">
-          <div class="card-tag">TAHAP 1</div>
-          <h3>Data collection</h3>
-          <p>Pengumpulan data gempa bumi dari sumber resmi BMKG.</p>
+          <div class="card-tag">KONSEP 01</div>
+          <h3>Machine Learning</h3>
+          <p>Machine Learning merupakan pendekatan komputasi yang memungkinkan sistem mempelajari pola dari data untuk menghasilkan keluaran berdasarkan contoh yang diberikan. Pada proyek ini, model mempelajari hubungan antara parameter kedalaman dan jarak episentrum terhadap kelas magnitudo yang telah dibentuk dari data.</p>
         </div>
         <div class="card">
-          <div class="card-tag">TAHAP 2</div>
-          <h3>Data processing</h3>
-          <p>Pemeriksaan, normalisasi, dan pembersihan data agar layak dianalisis.</p>
+          <div class="card-tag">KONSEP 02</div>
+          <h3>Supervised Learning</h3>
+          <p>Supervised learning adalah pembelajaran menggunakan data yang telah memiliki label atau target. Model dilatih dengan pasangan data fitur dan kelas yang diketahui, kemudian digunakan untuk memperkirakan kelas pada data baru yang memiliki fitur masukan serupa.</p>
         </div>
         <div class="card">
-          <div class="card-tag">TAHAP 3</div>
-          <h3>Data analysis</h3>
-          <p>Analisis magnitudo, jarak, kedalaman, distribusi, dan estimasi energi.</p>
+          <div class="card-tag">KONSEP 03</div>
+          <h3>Klasifikasi</h3>
+          <p>Klasifikasi merupakan tugas supervised learning untuk menempatkan suatu data ke dalam salah satu kelas yang telah ditentukan. Dalam proyek ini, kelas target yang digunakan adalah Micro, Minor, dan Light. Kelas tersebut merupakan kategori magnitudo dalam implementasi aplikasi, bukan kategori risiko bencana.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:2rem;">2. Algoritma Decision Tree</h3>
+      <div class="section-desc">
+        Decision Tree atau pohon keputusan merupakan algoritma klasifikasi yang menyusun keputusan
+        dalam bentuk struktur menyerupai pohon. Struktur ini terdiri atas akar (root), simpul keputusan
+        (internal node), cabang (branch), dan daun (leaf). Setiap simpul memeriksa kondisi suatu fitur,
+        cabang menunjukkan hasil pemeriksaan, sedangkan simpul daun memberikan kelas keluaran.
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">CARA KERJA 01</div>
+          <h3>Memilih fitur pemisah</h3>
+          <p>Algoritma mengevaluasi kondisi pemisahan pada fitur kedalaman dan jarak episentrum dari Bandung untuk menemukan pembagian data yang paling baik dalam memisahkan kelas target.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">CARA KERJA 02</div>
+          <h3>Membentuk cabang</h3>
+          <p>Data dibagi ke cabang berdasarkan kondisi pada fitur. Proses pemisahan dapat berlanjut pada simpul berikutnya sampai batas kedalaman pohon atau kondisi penghentian model tercapai.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">CARA KERJA 03</div>
+          <h3>Menentukan kelas</h3>
+          <p>Data baru mengikuti aturan dari akar hingga simpul daun. Kelas pada simpul daun menjadi hasil klasifikasi model untuk kombinasi kedalaman dan jarak yang dimasukkan.</p>
         </div>
       </div>
       <div class="note">
-        <strong>Machine Learning:</strong> model digunakan untuk membantu proses klasifikasi data gempa.
-        Nama algoritma, pembagian data latih dan data uji, serta metrik evaluasi harus dicantumkan
-        sesuai implementasi yang benar-benar aktif pada modul Machine Learning aplikasi.
-        Informasi algoritma tidak ditetapkan di halaman ini agar tidak keliru menyebut model.
+        <strong>Kriteria pemisahan:</strong> implementasi menggunakan kriteria Gini (nilai bawaan
+        <code>criterion="gini"</code> pada Scikit-learn). Indeks Gini mengukur ketidakmurnian kelas
+        pada suatu simpul, dengan rumus <strong>Gini = 1 − Σ(pᵢ²)</strong>, di mana pᵢ merupakan
+        proporsi data pada kelas ke-i. Pemisahan dipilih untuk mengurangi ketidakmurnian tersebut.
+      </div>
+
+      <h3 style="margin-top:2rem;">3. Alasan pemilihan algoritma</h3>
+      <div class="menu-list">
+        <div class="menu-item"><strong>Mudah diinterpretasikan</strong><p>Aturan keputusan dapat ditampilkan sebagai struktur pohon sehingga proses klasifikasi lebih mudah ditelusuri dan dijelaskan.</p></div>
+        <div class="menu-item"><strong>Dapat menangani pola nonlinier</strong><p>Pemisahan bertingkat memungkinkan model mempelajari kombinasi kondisi fitur tanpa mengharuskan hubungan linier antara masukan dan kelas.</p></div>
+        <div class="menu-item"><strong>Sesuai untuk klasifikasi multikelas</strong><p>Decision Tree dapat mempelajari lebih dari dua kelas, sehingga sesuai dengan tiga label magnitudo yang digunakan dalam proyek.</p></div>
+        <div class="menu-item"><strong>Mendukung pemeriksaan kontribusi fitur</strong><p>Model menyediakan feature importance untuk menunjukkan kontribusi relatif fitur dalam pembentukan pohon. Nilai ini tidak boleh ditafsirkan sebagai bukti hubungan sebab-akibat.</p></div>
+      </div>
+
+      <h3 style="margin-top:2rem;">4. Fitur, target, dan konfigurasi model</h3>
+      <div class="section-desc">Konfigurasi berikut mengikuti implementasi pada program Python yang digunakan dalam aplikasi desktop.</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">FITUR MASUKAN (X)</div>
+          <h3>Kedalaman dan jarak</h3>
+          <p><strong>depth</strong>: kedalaman hiposenter gempa dalam kilometer.</p>
+          <p><strong>jarak_bdg</strong>: jarak episentrum terhadap titik acuan Kota Bandung, dihitung menggunakan rumus Haversine.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">TARGET (Y)</div>
+          <h3>Kelas magnitudo</h3>
+          <p>Target model adalah kelas Micro, Minor, atau Light. Label ini terlebih dahulu dibentuk dari nilai magnitudo, kemudian digunakan sebagai jawaban acuan saat model dilatih.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">KONFIGURASI</div>
+          <h3>DecisionTreeClassifier</h3>
+          <p><strong>max_depth = 4</strong>: membatasi kedalaman pohon.</p>
+          <p><strong>min_samples_leaf = 1</strong>: jumlah minimum sampel pada daun.</p>
+          <p><strong>class_weight = balanced</strong>: menyesuaikan bobot kelas berdasarkan frekuensi kelas pada data latih.</p>
+          <p><strong>random_state = 42</strong>: menjaga hasil pengacakan agar dapat direproduksi.</p>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Catatan penting tentang fitur dan target:</strong> magnitudo tidak dimasukkan sebagai
+        fitur masukan model karena magnitudo digunakan untuk membentuk label target. Jika magnitudo
+        sekaligus menjadi fitur, model dapat memperoleh jawaban secara langsung dari variabel yang
+        membentuk label (data leakage). Oleh sebab itu, model belajar menggunakan kedalaman dan jarak.
+      </div>
+
+      <h3 style="margin-top:2rem;">5. Pembentukan kategori magnitudo</h3>
+      <p>Kategori target pada aplikasi dibentuk melalui aturan ambang magnitudo yang dapat diatur pada parameter analisis. Dengan pengaturan awal program, batasnya adalah sebagai berikut:</p>
+      <div class="menu-list">
+        <div class="menu-item"><strong>Micro — M &lt; 3,0</strong><p>Gempa dengan magnitudo di bawah 3,0 dimasukkan ke kelas Micro.</p></div>
+        <div class="menu-item"><strong>Minor — 3,0 ≤ M &lt; 4,0</strong><p>Gempa dengan magnitudo mulai dari 3,0 hingga kurang dari 4,0 dimasukkan ke kelas Minor.</p></div>
+        <div class="menu-item"><strong>Light — M ≥ 4,0</strong><p>Gempa dengan magnitudo 4,0 atau lebih dimasukkan ke kelas Light pada implementasi tiga kelas ini.</p></div>
+      </div>
+      <div class="note">
+        <strong>Interpretasi kategori:</strong> istilah Micro, Minor, dan Light adalah label kelas
+        magnitudo yang dipakai program. Kategori ini tidak sama dengan tingkat risiko rendah, sedang,
+        dan tinggi. Risiko gempa memerlukan kajian tambahan, misalnya bahaya seismik, kondisi tanah,
+        paparan penduduk dan bangunan, serta kerentanan wilayah. Aplikasi ini tidak menghitung indeks
+        risiko bencana.
+      </div>
+
+      <h3 style="margin-top:2rem;">6. Tahapan pelatihan dan pengujian</h3>
+      <div class="menu-list">
+        <div class="menu-item"><strong>1. Menyiapkan data</strong><p>Program mengambil kolom depth, jarak_bdg, dan kelas dari hasil pengolahan data. Nilai fitur dikonversi menjadi numerik; nilai kosong, tak hingga, atau target yang tidak dikenali dikeluarkan dari data pelatihan.</p></div>
+        <div class="menu-item"><strong>2. Membagi data</strong><p>Data dibagi per kelas dengan proporsi sekitar 80% untuk data latih dan 20% untuk data uji. Jika suatu kelas hanya memiliki satu sampel, sampel tersebut tetap ditempatkan pada data latih agar kelasnya tetap dapat dipelajari.</p></div>
+        <div class="menu-item"><strong>3. Melatih model</strong><p>Decision Tree mempelajari pola dari fitur kedalaman dan jarak beserta label kelas magnitudo pada data latih.</p></div>
+        <div class="menu-item"><strong>4. Menguji model</strong><p>Data uji yang tidak digunakan saat pelatihan dipakai untuk membandingkan kelas aktual dengan hasil prediksi model.</p></div>
+        <div class="menu-item"><strong>5. Menggunakan model</strong><p>Setelah model dilatih, pengguna dapat memasukkan nilai kedalaman dan jarak dari Bandung untuk memperoleh kelas hasil klasifikasi model.</p></div>
+      </div>
+
+      <h3 style="margin-top:2rem;">7. Evaluasi performa model</h3>
+      <div class="grid">
+        <div class="card"><div class="card-tag">METRIK 01</div><h3>Akurasi</h3><p>Proporsi prediksi yang benar dibandingkan seluruh data uji. Akurasi memberikan gambaran umum ketepatan model.</p></div>
+        <div class="card"><div class="card-tag">METRIK 02</div><h3>Macro F1-score</h3><p>Rata-rata F1-score dari setiap kelas dengan bobot yang sama, sehingga performa pada kelas minoritas tetap diperhatikan.</p></div>
+        <div class="card"><div class="card-tag">METRIK 03</div><h3>Confusion matrix</h3><p>Ringkasan jumlah prediksi benar dan salah untuk setiap pasangan kelas aktual dan kelas hasil prediksi.</p></div>
+      </div>
+      <div class="note">
+        <strong>Hal yang perlu diperhatikan:</strong> performa model dipengaruhi jumlah dan keseimbangan
+        sampel tiap kelas. Kelas dengan sampel sangat sedikit mungkin tidak memiliki data uji yang cukup,
+        sehingga metrik evaluasinya belum mewakili kemampuan model secara andal. Hasil akurasi juga
+        bukan ukuran ketepatan prediksi kejadian gempa di masa depan.
+      </div>
+
+      <h3 style="margin-top:2rem;">8. Batasan penggunaan</h3>
+      <p>Decision Tree pada proyek ini digunakan sebagai alat bantu klasifikasi data historis berdasarkan fitur kedalaman dan jarak episentrum. Model tidak memprediksi kapan atau di mana gempa akan terjadi, tidak mengukur probabilitas terjadinya gempa, dan bukan sistem peringatan dini. Hasilnya perlu ditafsirkan sesuai cakupan dataset serta konfigurasi parameter yang digunakan.</p>
+      <div class="note">
+        <strong>Dokumentasi algoritma:</strong>
+        <a href="https://scikit-learn.org/stable/modules/tree.html" target="_blank" rel="noopener">Scikit-learn — Decision Trees</a>.
+        Dokumentasi ini menjelaskan konsep pohon keputusan, kriteria pemisahan, parameter, dan penggunaan DecisionTreeClassifier.
       </div>
     </div>
   </section>
